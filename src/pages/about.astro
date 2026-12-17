@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+---
+<Base title="About" description="Who is behind Aliodor and why it exists." current="about">
+  <header class="page-head">
+    <h1>About</h1>
+    <p>Placeholder: one or two sentences about who you are and what you do.</p>
+  </header>
+  <div class="prose">
+    <h2>Why two sides</h2>
+    <p>
+      Defence makes more sense once you have seen the attack, and attacking is only worth learning if it makes
+      someone safer. So this site keeps both: the <a href={url('/guides/')}>day side</a> for people who need help
+      or are just starting, and the <a href={url('/labs/')}>night side</a> for working through labs.
+    </p>
+    <h2>The cat</h2>
+    <p>
+      It sits in the corner of every page. When you move from day material to night material, its shadow goes
+      first. You can also just click it.
+    </p>
+    <h2>Contact</h2>
+    <p>Placeholder: add how you want people to reach you.</p>
+  </div>
+</Base>

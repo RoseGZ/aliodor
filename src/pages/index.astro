@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { sections, url } from '../site';
+import { entriesOf } from '../entries';
+
+const guides = await entriesOf('guides');
+const learn = await entriesOf('learn');
+const labs = await entriesOf('labs');
+const blog = await entriesOf('blog');
+const work = await entriesOf('work');
+const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', e])]
+  .sort((a: any, b: any) => b[1].data.date - a[1].data.date)
+  .slice(0, 4);
+---
+<Base>
+  <section class="hero">
+    <p class="eyebrow">
+      <span class="only-day">By day · blue team</span>
+      <span class="only-night">By night · red team</span>
+    </p>
+    <h1>
+      <span class="only-day">Calm help for bad days.</span>
+      <span class="only-night">How the break&#8209;in actually works.</span>
+    </h1>
+    <p class="lede">
+      Aliodor is security seen from both sides. In daylight: guides for getting your account back, and
+      foundations for people starting from zero. After dark: lab write-ups that show the attack, step by step.
+      The cat in the corner knows which is which.
+    </p>
+  </section>
+
+  <div class="sides">
+    <section class="side-card">
+      <p class="eyebrow"><span class="pill side-day">Day</span></p>
+      <h2>Defend</h2>
+      <p>Something went wrong, or you want to make sure it doesn't. Start here.</p>
+      <ul>
+        {day.map(([section, entry]: any) => (
+          <li><a href={url(`/${section}/${entry.id}/`)}><span>{entry.data.title}</span><small>{sections[section as 'guides'].title}</small></a></li>
+        ))}
+      </ul>
+    </section>
+    <section class="side-card">
+      <p class="eyebrow"><span class="pill side-night">Night</span></p>
+      <h2>Attack</h2>
+      <p>Retired lab machines, solved in the open, with the defender's lesson at the end.</p>
+      <ul>
+        {labs.slice(0, 4).map((entry: any) => (
+          <li><a href={url(`/labs/${entry.id}/`)}><span>{entry.data.title}</span><small>Labs</small></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="block">
+    <div class="block-head"><h2>From the blog</h2><a href={url('/blog/')}>All posts</a></div>
+    <EntryList section="blog" entries={blog.slice(0, 3)} showSide />
+  </section>
+
+  <section class="block">
+    <div class="block-head"><h2>Work</h2><a href={url('/work/')}>All work</a></div>
+    <EntryList section="work" entries={work.slice(0, 3)} showSide />
+  </section>
+</Base>

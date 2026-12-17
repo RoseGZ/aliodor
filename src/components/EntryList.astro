@@ -1,0 +1,27 @@
+---
+import { url, formatDate, sections } from '../site';
+import { sideOf } from '../entries';
+const { section, entries, showSide = false } = Astro.props;
+---
+{entries.length === 0 ? (
+  <p class="empty">Nothing here yet. Soon.</p>
+) : (
+  <ul class="entries">
+    {entries.map((entry: any) => {
+      const side = sideOf(section, entry);
+      return (
+        <li class="entry">
+          <a href={url(`/${section}/${entry.id}/`)}>
+            <h3>{entry.data.title}</h3>
+            <p>{entry.data.description}</p>
+            <span class="meta">
+              <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+              {entry.data.level && <span class="pill">{entry.data.level}</span>}
+              {showSide && side && <span class={`pill side-${side}`}>{side}</span>}
+            </span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

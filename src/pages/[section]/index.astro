@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import EntryList from '../../components/EntryList.astro';
+import { sections, sectionKeys, type SectionKey } from '../../site';
+import { entriesOf } from '../../entries';
+
+export function getStaticPaths() {
+  return sectionKeys.map((section) => ({ params: { section } }));
+}
+const section = Astro.params.section as SectionKey;
+const info = sections[section];
+const entries = await entriesOf(section);
+---
+<Base title={info.title} description={info.blurb} side={info.side} current={section}>
+  <header class="page-head">
+    {info.side && <p class="eyebrow">{info.side === 'day' ? 'Day · blue team' : 'Night · red team'}</p>}
+    <h1>{info.title}</h1>
+    <p>{info.blurb}</p>
+  </header>
+  <EntryList section={section} entries={entries} showSide={!info.side} />
+</Base>
