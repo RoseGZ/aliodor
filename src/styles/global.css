@@ -282,6 +282,12 @@ nav a[aria-current='page'] { box-shadow: 0 2px 0 var(--accent); }
 .cert-note { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 .cert-tiernote { font-style: italic; }
 .cert-tracks { margin: auto 0 0; padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.unranked { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 0.45rem; padding: 0.3rem 0.5rem; white-space: nowrap; }
+.cert-reviews { margin: 0.5rem 0 0; font-size: 0.85rem; }
+.method { max-width: 52rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--surface); padding: 1.2rem 1.3rem; margin-bottom: 1.5rem; }
+.method h2 { font-size: 1.2rem; margin-bottom: 0.5rem; } .method p { color: var(--muted); font-size: 0.95rem; }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.5rem 1.2rem; font-size: 0.9rem; color: var(--muted); }
+.legend li { display: flex; gap: 0.6rem; align-items: center; } .legend li:last-child { grid-column: 1 / -1; align-items: baseline; }
 .cert-about { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
 
 /* ---------- Footer ---------- */
