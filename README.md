@@ -1,8 +1,8 @@
 # Aliodor
 
 Security from both sides. **Day** is blue team material (guides, beginner lessons), **night** is red team
-material (lab write-ups). The cat in the header switches sides, and does it by itself when a visitor moves
-from one kind of material to the other.
+material (lab write-ups). The site itself is always dark. The welcome block on the home page is a round
+round window on a Greek shore: islands across the water on a still morning by day, and by night the same view under a moon. An olive branch crosses both. The window turns from one to the other by itself.
 
 ## Writing
 
@@ -43,7 +43,8 @@ npm run dev
 
 - Colours of both sides: top of `src/styles/global.css`
 - Section names and descriptions: `src/site.ts`
-- The cat and its transition: `src/components/Cat.astro` and `src/layouts/Base.astro`
+- The garden window: `src/components/Scene.astro` (drawing) and the "welcome block" part of `src/styles/global.css` (colours, timing)
+- The cards and their little skies: `src/components/EntryList.astro`
 
 ## Publishing
 

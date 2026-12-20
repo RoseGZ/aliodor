@@ -13,35 +13,35 @@ const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', 
   .sort((a: any, b: any) => b[1].data.date - a[1].data.date)
   .slice(0, 4);
 ---
-<Base>
-  <section class="hero">
-    <p class="eyebrow">
+<Base home>
+  <section class="hero" slot="hero">
+    <p class="eyebrow swap">
       <span class="only-day">By day · blue team</span>
       <span class="only-night">By night · red team</span>
     </p>
-    <h1>
+    <h1 class="swap">
       <span class="only-day">Calm help for bad days.</span>
       <span class="only-night">How the break&#8209;in actually works.</span>
     </h1>
     <p class="lede">
-      Aliodor is security seen from both sides. In daylight: guides for getting your account back, and
-      foundations for people starting from zero. After dark: lab write-ups that show the attack, step by step.
-      The cat in the corner knows which is which.
+      Security seen from both sides. In daylight: getting your account back, and foundations for people starting
+      from zero. After dark: lab machines taken apart, step by step.
     </p>
   </section>
 
   <div class="sides">
-    <section class="side-card">
+    <section class="side-card reveal">
       <p class="eyebrow"><span class="pill side-day">Day</span></p>
       <h2>Defend</h2>
       <p>Something went wrong, or you want to make sure it doesn't. Start here.</p>
+      <a class="start" href={url('/recover/')}><span><strong>Locked out of an account?</strong><small>Three questions, then a checklist</small></span><i aria-hidden="true">→</i></a>
       <ul>
         {day.map(([section, entry]: any) => (
           <li><a href={url(`/${section}/${entry.id}/`)}><span>{entry.data.title}</span><small>{sections[section as 'guides'].title}</small></a></li>
         ))}
       </ul>
     </section>
-    <section class="side-card">
+    <section class="side-card reveal" style="--d:.12s">
       <p class="eyebrow"><span class="pill side-night">Night</span></p>
       <h2>Attack</h2>
       <p>Retired lab machines, solved in the open, with the defender's lesson at the end.</p>
@@ -53,12 +53,12 @@ const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', 
     </section>
   </div>
 
-  <section class="block">
+  <section class="block reveal">
     <div class="block-head"><h2>From the blog</h2><a href={url('/blog/')}>All posts</a></div>
     <EntryList section="blog" entries={blog.slice(0, 3)} showSide />
   </section>
 
-  <section class="block">
+  <section class="block reveal">
     <div class="block-head"><h2>Work</h2><a href={url('/work/')}>All work</a></div>
     <EntryList section="work" entries={work.slice(0, 3)} showSide />
   </section>

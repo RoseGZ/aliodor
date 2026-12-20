@@ -1,13 +1,13 @@
 ---
-import Cat from '../components/Cat.astro';
+import Scene from '../components/Scene.astro';
 import { site, sections, sectionKeys, url } from '../site';
 import '../styles/global.css';
 
-const { title, description = site.description, side = null, current = '' } = Astro.props;
+const { title, description = site.description, side = null, current = '', home = false } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security by day and by night`;
 ---
 <!doctype html>
-<html lang="en" data-page-side={side ?? ''} data-side={side ?? 'night'}>
+<html lang="en" data-accent={side ?? 'neutral'} data-side="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,23 +15,16 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href={url('/rss.xml')} />
     <script is:inline>
-      // Runs before first paint. Start on the side the visitor last saw,
-      // so that the cat can walk the page over to the side this material belongs to.
+      // Runs before first paint: whether the garden window opens on day or night.
       (function () {
         var root = document.documentElement;
-        var page = root.dataset.pageSide;
-        var stored = null;
-        try { stored = localStorage.getItem('aliodor-side'); } catch (e) {}
-        if (stored !== 'day' && stored !== 'night') stored = null;
+        root.classList.add('js');
         var h = new Date().getHours();
-        var byClock = h >= 7 && h < 19 ? 'day' : 'night';
-        var target = page || stored || byClock;
-        root.dataset.side = stored || target;
-        window.__aliodorTarget = target;
+        root.dataset.side = h >= 7 && h < 19 ? 'day' : 'night';
       })();
     </script>
   </head>
@@ -48,12 +41,15 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
           ))}
           <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
-        <button class="cat-toggle" type="button" aria-label="Switch between day and night">
-          <span class="orb" aria-hidden="true"></span>
-          <Cat eyes class="cat" />
-        </button>
       </div>
     </header>
+
+    {home && (
+      <section class="room">
+        <div class="room-text"><slot name="hero" /></div>
+        <Scene />
+      </section>
+    )}
 
     <main id="main" class="wrap">
       <slot />
@@ -61,86 +57,18 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>
-          <span class="only-day">Day side: defend, recover, understand.</span>
-          <span class="only-night">Night side: break it, legally, to learn how it holds.</span>
-        </p>
+        <p>Defend by day. Break it, legally, by night.</p>
         <p>© {new Date().getFullYear()} {site.name} · <a href={url('/rss.xml')}>RSS</a></p>
       </div>
     </footer>
 
-    <div class="veil" hidden aria-hidden="true"></div>
-    <Cat class="veil-cat" />
-
     <script>
-      const root = document.documentElement;
-      const veil = document.querySelector<HTMLElement>('.veil')!;
-      const shadow = document.querySelector<SVGElement>('.veil-cat')!;
-      const btn = document.querySelector<HTMLButtonElement>('.cat-toggle')!;
-      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-      let busy = false;
-
-      const remember = (side: string) => {
-        try { localStorage.setItem('aliodor-side', side); } catch {}
-      };
-      const describe = () => {
-        const night = root.dataset.side === 'night';
-        btn.setAttribute('aria-label', night ? 'Night side is on. Switch to day' : 'Day side is on. Switch to night');
-        btn.title = night ? 'Wake the day' : 'Call the night';
-      };
-
-      async function turn(to: string) {
-        if (busy || root.dataset.side === to) return;
-        remember(to);
-        if (reduce.matches || typeof veil.animate !== 'function') {
-          root.dataset.side = to;
-          describe();
-          return;
-        }
-        busy = true;
-        const r = btn.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        const cy = r.bottom - 2;
-        for (const el of [veil, shadow]) {
-          el.style.setProperty('--cx', cx + 'px');
-          el.style.setProperty('--cy', cy + 'px');
-          el.dataset.to = to;
-        }
-        veil.hidden = false;
-
-        // The cat's shadow stretches out over the page a moment ahead of the dusk (or dawn).
-        const cast = shadow.animate(
-          [
-            { opacity: 0, transform: 'translate(-50%, 0) scale(1, -1) skewX(18deg)' },
-            { opacity: 0.32, offset: 0.35 },
-            { opacity: 0, transform: 'translate(-50%, 0) scale(13, -17) skewX(30deg)' },
-          ],
-          { duration: 1150, easing: 'cubic-bezier(.45,0,.25,1)' }
-        );
-        const grow = veil.animate([{ '--r': '0px' }, { '--r': '175vmax' }] as Keyframe[], {
-          duration: 1250,
-          easing: 'cubic-bezier(.55,0,.3,1)',
-          fill: 'forwards',
-        });
-        await Promise.allSettled([grow.finished, cast.finished]);
-
-        root.dataset.side = to;
-        describe();
-        const fade = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
-        await fade.finished.catch(() => {});
-        veil.hidden = true;
-        grow.cancel();
-        fade.cancel();
-        busy = false;
-      }
-
-      btn.addEventListener('click', () => turn(root.dataset.side === 'night' ? 'day' : 'night'));
-      describe();
-
-      // Arrived on material that belongs to the other side: let the cat bring it over.
-      const target = (window as any).__aliodorTarget as string;
-      if (target && target !== root.dataset.side) setTimeout(() => turn(target), 350);
-      else if (target) remember(target);
+      // Things ease in as they scroll into view.
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
     </script>
   </body>
 </html>

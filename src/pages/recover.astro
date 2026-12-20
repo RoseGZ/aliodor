@@ -1,0 +1,245 @@
+---
+// The lockout flow: three questions, then a checklist with the provider's own recovery links.
+// Everything runs in the browser; no answer leaves the page.
+import Base from '../layouts/Base.astro';
+import { url } from '../site';
+
+const questions = [
+  {
+    id: 'service',
+    legend: 'Which account is it?',
+    options: [['google', 'Google'], ['apple', 'Apple'], ['microsoft', 'Microsoft'], ['facebook', 'Facebook'], ['instagram', 'Instagram'], ['other', 'Something else']],
+  },
+  {
+    id: 'what',
+    legend: 'What happened?',
+    options: [
+      ['forgot', 'I forgot the password, or the site locked me out'],
+      ['mfa', 'The password works, but I lost my phone or authenticator'],
+      ['taken', 'Someone else got in, or my details were changed'],
+    ],
+  },
+  {
+    id: 'reach',
+    legend: 'Can you still open the recovery email or phone number on the account?',
+    options: [['yes', 'Yes'], ['no', 'No'], ['unsure', 'Not sure']],
+  },
+];
+---
+<Base title="Locked out? Start here" description="Three questions, then a short checklist with the official recovery links for your account." side="day" current="guides">
+  <header class="page-head">
+    <p class="eyebrow">Day · blue team</p>
+    <h1>Locked out? Start here.</h1>
+    <p>Three questions, then a short checklist in the right order, with the provider's own recovery links.</p>
+  </header>
+
+  <p class="notice">Nothing you choose here is sent anywhere. This page never asks for your email address or password, and no real recovery page run by someone else should either.</p>
+
+  <form class="flow" id="flow">
+    {questions.map((q, i) => (
+      <fieldset class="flow-q" data-q={q.id} hidden={i > 0}>
+        <legend><span class="flow-n">{i + 1}</span>{q.legend}</legend>
+        <div class="flow-options">
+          {q.options.map(([value, label]) => (
+            <label class="flow-option"><input type="radio" name={q.id} value={value} /><span>{label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </form>
+
+  <section class="flow-result" id="result" aria-live="polite" hidden>
+    <h2 id="result-title"></h2>
+    <p class="flow-sub" id="result-sub"></p>
+    <ol class="checklist" id="result-steps"></ol>
+    <p class="flow-actions">
+      <button type="button" class="btn" id="print">Print this checklist</button>
+      <button type="button" class="btn btn-quiet" id="restart">Start over</button>
+    </p>
+    <p class="flow-more">Want the reasoning behind the steps? Read <a href={url('/guides/locked-out-of-your-account/')}>Locked out of your account: the first hour</a>.</p>
+  </section>
+  <noscript><p class="notice">This checklist needs JavaScript. The same advice is written out in <a href={url('/guides/locked-out-of-your-account/')}>the full guide</a>.</p></noscript>
+</Base>
+
+<script>
+  type Step = { t: string; d: string; link?: [string, string] };
+  type Provider = { name: string; reset?: string; recovery?: [string, string]; hacked?: [string, string]; mfa?: [string, string] };
+
+  // Official pages only. Check these from time to time: providers move things.
+  const providers: Record<string, Provider> = {
+    google: {
+      name: 'Google',
+      reset: 'https://accounts.google.com/signin/recovery',
+      recovery: ['https://support.google.com/accounts/answer/7299973', "Google's tips for completing account recovery"],
+      hacked: ['https://support.google.com/accounts/answer/6294825', "Google: secure a hacked or compromised account"],
+      mfa: ['https://support.google.com/accounts/answer/185834', 'Google: fix common issues with 2-Step Verification'],
+    },
+    apple: {
+      name: 'Apple',
+      reset: 'https://iforgot.apple.com/',
+      recovery: ['https://support.apple.com/en-us/118574', 'Apple: what to expect during account recovery'],
+      hacked: ['https://support.apple.com/en-us/102560', 'Apple: if you think your Apple Account has been compromised'],
+      mfa: ['https://support.apple.com/en-us/102656', "Apple: if you forgot your password and can't sign in"],
+    },
+    microsoft: {
+      name: 'Microsoft',
+      reset: 'https://account.live.com/password/reset',
+      recovery: ['https://account.live.com/acsr', "Microsoft's account recovery form"],
+      hacked: ['https://support.microsoft.com/account-billing/how-to-recover-a-hacked-or-compromised-microsoft-account-24ca907d-bcdf-a44b-4656-47f0cd89c245', 'Microsoft: recover a hacked or compromised account'],
+      mfa: ['https://account.live.com/acsr', "Microsoft's account recovery form"],
+    },
+    facebook: {
+      name: 'Facebook',
+      reset: 'https://www.facebook.com/login/identify',
+      hacked: ['https://www.facebook.com/hacked', "Facebook's compromised account page"],
+    },
+    instagram: {
+      name: 'Instagram',
+      reset: 'https://www.instagram.com/accounts/password/reset/',
+      hacked: ['https://www.instagram.com/hacked/', "Instagram's compromised account page"],
+    },
+    other: { name: 'your account' },
+  };
+
+  const build = (service: string, what: string, reach: string) => {
+    const p = providers[service];
+    const other = service === 'other';
+    const its = other ? "the service's" : `${p.name}'s`;
+    const steps: Step[] = [];
+
+    steps.push({
+      t: 'Use a device and network the account already knows',
+      d: 'Your own phone or laptop, at home if you can. Providers weigh this heavily when deciding whether you are really you.',
+    });
+
+    if (what === 'taken') {
+      steps.push(p.hacked
+        ? { t: `Open ${its} compromised-account page`, d: 'Follow it to the end. It is built for exactly this, and it is the only route that works when your details have been changed.', link: p.hacked }
+        : { t: "Find the service's own help for a hacked account", d: 'Type the service\'s address into the browser yourself, then look for Help and "hacked" or "compromised account". Do not use a link from an email, a text or a search ad.' });
+      steps.push({
+        t: 'Look for a "your details were changed" email',
+        d: 'When an email address or password is changed, most providers write to the old address with a link to undo it. Check the sender is really the provider, and use it soon: these links expire.',
+      });
+      if (reach !== 'yes') {
+        steps.push(p.recovery
+          ? { t: 'If the recovery email or phone was changed too, use the recovery form', d: 'Answer everything you can, even roughly: old passwords, when you made the account, people you write to. It can take several days. Do not submit it over and over.', link: p.recovery }
+          : { t: 'If the recovery email or phone was changed too, contact support', d: "Use the contact route on the service's own site. Have ready anything that proves the account is yours: old passwords, receipts, the date you joined." });
+      }
+      steps.push({
+        t: 'Once you are back in, shut the door',
+        d: 'Change the password. Sign out every other session. Check the recovery email and phone are yours. Remove devices and connected apps you do not recognise' + (service === 'google' || service === 'microsoft' || other ? ', and look for mail forwarding rules you did not create.' : '.'),
+      });
+    } else if (what === 'mfa') {
+      steps.push({
+        t: 'Look for your backup codes',
+        d: 'A printed sheet, a note in your password manager, a screenshot. Also check for a tablet or computer that is still signed in: you can often approve the sign-in or change your settings from there.',
+      });
+      steps.push({
+        t: 'On the sign-in screen, pick another way',
+        d: 'After the password, look for "Try another way" or "I don\'t have my phone". ' + (reach === 'yes' ? 'A code to your recovery email or phone number is usually offered there.' : 'If a recovery email or phone is offered that you can no longer open, skip it and go to the next step.'),
+        ...(p.mfa ? { link: p.mfa } : {}),
+      });
+      if (reach !== 'yes') {
+        steps.push(p.recovery
+          ? { t: 'If nothing works, start account recovery', d: 'Answer everything you can and then wait. This is slow on purpose and can take days. Do not restart it.', link: p.recovery }
+          : { t: 'If nothing works, contact support', d: "Use the contact route on the service's own site and explain that you lost your second factor. Expect to prove who you are." });
+      }
+      steps.push({
+        t: 'If you kept your number, get the SIM back first',
+        d: 'A lost or broken phone with the same number: your mobile operator can give you a replacement SIM, and text codes will arrive again.',
+      });
+    } else {
+      steps.push(p.reset
+        ? { t: `Open ${its} password reset page`, d: 'Use this address, or type it yourself. Not a link from an email or a text.', link: [p.reset, p.reset.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')] }
+        : { t: 'Open the service\'s own "Forgot password" page', d: "Type the service's address into the browser yourself and choose Forgot password on the sign-in page. Do not use a link from an email, a text or a search ad." });
+      if (reach === 'yes') {
+        steps.push({ t: 'Ask for the code at your recovery email or phone', d: 'Enter it on the reset page only. Nobody from the provider will ever phone or message you to ask for that code.' });
+      } else {
+        steps.push(p.recovery
+          ? { t: reach === 'no' ? 'Use account recovery instead of a code' : 'See where the code would go', d: (reach === 'no' ? '' : 'The reset page shows a hint of the email or phone it will use. If you cannot open that one, do this instead. ') + 'Answer the recovery questions as well as you can, from your usual device. It can take several days. Do not submit it over and over.', link: p.recovery }
+          : { t: reach === 'no' ? 'Contact support through the site' : 'See where the code would go', d: (reach === 'no' ? '' : 'The reset page shows a hint of the email or phone it will use. If you cannot open that one, do this instead. ') + "Use the contact route on the service's own site, with anything that proves the account is yours." });
+      }
+      steps.push({ t: 'Set a new password you use nowhere else', d: 'Long beats clever. Let a password manager make it and remember it.' });
+    }
+
+    steps.push({
+      t: 'Turn on two-step sign-in and save the backup codes',
+      d: 'Add two methods, not one (an authenticator app and a phone number, for example), then print the backup codes or store them in your password manager. This is what prevents the next lockout.',
+    });
+
+    if (what === 'taken') {
+      steps.push({ t: 'Change the same password everywhere you reused it', d: 'Start with your main email account, because it can reset everything else. Then banking, then the rest.' });
+      steps.push({ t: 'Tell the people who may have been messaged', d: 'A short note: "my account was taken over, ignore anything asking for money or codes". If card or bank details were in reach, call your bank today.' });
+    }
+
+    steps.push({
+      t: 'Do not pay anyone to get it back',
+      d: '"Recovery agents" who message you or advertise online are a second scam. Only the provider can give an account back, and it does not charge.',
+    });
+
+    const titles: Record<string, string> = {
+      forgot: other ? 'Getting back into your account' : `Getting back into your ${p.name} account`,
+      mfa: other ? 'Signing in without your second factor' : `Signing in to ${p.name} without your second factor`,
+      taken: other ? 'Taking your account back' : `Taking your ${p.name} account back`,
+    };
+    const subs: Record<string, string> = {
+      forgot: 'This is the ordinary case. Annoying, not an emergency.',
+      mfa: 'Recoverable in most cases, but the last resort is slow. Work down the list.',
+      taken: 'Treat this as urgent, and work in this order. Tick each step as you go.',
+    };
+    return { title: titles[what], sub: subs[what], steps };
+  };
+
+  const form = document.querySelector<HTMLFormElement>('#flow')!;
+  const sets = [...form.querySelectorAll<HTMLFieldSetElement>('.flow-q')];
+  const result = document.querySelector<HTMLElement>('#result')!;
+  const list = document.querySelector<HTMLElement>('#result-steps')!;
+  const el = (tag: string, cls?: string, text?: string) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+
+  const render = () => {
+    const data = new FormData(form);
+    const answers = sets.map((s) => data.get(s.dataset.q!) as string | null);
+    // Each question appears once the one before it is answered.
+    sets.forEach((s, i) => { s.hidden = i > 0 && !answers[i - 1]; });
+    if (answers.some((a) => !a)) { result.hidden = true; return; }
+
+    const { title, sub, steps } = build(answers[0]!, answers[1]!, answers[2]!);
+    document.querySelector('#result-title')!.textContent = title;
+    document.querySelector('#result-sub')!.textContent = sub;
+    list.replaceChildren(...steps.map((s, i) => {
+      const li = el('li');
+      const label = el('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      const body = el('span', 'step-body');
+      body.append(el('strong', '', s.t), el('span', 'step-d', s.d));
+      if (s.link) {
+        const a = el('a', 'step-link', s.link[1]) as HTMLAnchorElement;
+        a.href = s.link[0];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        body.append(a, el('span', 'step-url', s.link[0]));
+      }
+      label.append(box, el('span', 'step-n', String(i + 1)), body);
+      li.append(label);
+      return li;
+    }));
+    const wasHidden = result.hidden;
+    result.hidden = false;
+    if (wasHidden) result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  form.addEventListener('change', render);
+  document.querySelector('#print')!.addEventListener('click', () => window.print());
+  document.querySelector('#restart')!.addEventListener('click', () => {
+    form.reset();
+    render();
+    form.scrollIntoView({ block: 'center' });
+  });
+  render();
+</script>
