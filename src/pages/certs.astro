@@ -1,0 +1,108 @@
+---
+// Certification roadmap: every cert once, filtered in the browser by track and by price.
+// The data lives in src/data/certs.json so prices can be rechecked without touching this page.
+import Base from '../layouts/Base.astro';
+import data from '../data/certs.json';
+
+const tracks = [
+  ['all', 'All tracks'],
+  ['foundation', 'Foundations'],
+  ['soc', 'SOC analyst · blue team'],
+  ['red', 'Pentest · red team'],
+  ['cloud', 'Cloud security'],
+  ['dfir', 'Forensics · incident response'],
+  ['appsec', 'Web · app security'],
+  ['grc', 'GRC · management'],
+];
+const trackName: Record<string, string> = { foundation: 'Foundations', soc: 'Blue team', red: 'Red team', cloud: 'Cloud', dfir: 'DFIR', appsec: 'AppSec', grc: 'GRC' };
+const prices = [['any', 'Any price'], ['0', 'Free'], ['50', 'Under $50'], ['100', 'Under $100'], ['250', 'Under $250'], ['500', 'Under $500']];
+const stages = [
+  ['entry', 'Start', 'No experience needed. Pick one or two, not all of them.'],
+  ['intermediate', 'Build', 'Once you have the basics, or a first job.'],
+  ['advanced', 'Specialise', 'Hard, expensive, or both. Worth it once you know your direction.'],
+];
+const tierRank: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+const sorted = [...(data.certs as any[])].sort(
+  (a, b) => (tierRank[a.tier] ?? 5) - (tierRank[b.tier] ?? 5) || (a.priceUSD ?? 1e9) - (b.priceUSD ?? 1e9)
+);
+const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Free' : '$' + n.toLocaleString('en-US'));
+---
+<Base title="Certification roadmap" description="Security certifications by career track and by price, from free to expensive, ranked using public tier lists." current="certs">
+  <header class="page-head">
+    <p class="eyebrow">Roadmap</p>
+    <h1>Certifications, by track and by price.</h1>
+    <p>Choose where you want to go and what you can spend. Ranks come from public tier lists, not from me; the sources are at the bottom.</p>
+  </header>
+
+  <div class="cert-filters" id="filters">
+    <div class="chips" role="group" aria-label="Track">
+      {tracks.map(([v, l], i) => <button type="button" class="chip" data-track={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    <div class="chips" role="group" aria-label="Price">
+      {prices.map(([v, l], i) => <button type="button" class="chip chip-price" data-price={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    <p class="cert-count" id="count" aria-live="polite"></p>
+  </div>
+
+  {stages.map(([level, title, blurb], i) => (
+    <section class="stage" data-stage={level}>
+      <div class="stage-head"><span class="flow-n">{i + 1}</span><h2>{title}</h2><p>{blurb}</p></div>
+      <ul class="certs">
+        {sorted.filter((c) => c.level === level).map((c) => (
+          <li class="cert" data-tracks={c.tracks.join(' ')} data-price={c.priceUSD ?? ''}>
+            <div class="cert-top">
+              <span class={`tier tier-${c.tier ?? 'none'}`} title={c.tier ? `Tier ${c.tier} on public tier lists` : 'Not ranked on the tier lists used'}>{c.tier ?? '–'}</span>
+              <span class={`cert-price${c.priceUSD === 0 ? ' is-free' : ''}`}>{money(c.priceUSD)}{c.priceUSD !== null && !c.priceVerified && <abbr title="Not confirmed on the vendor's page">*</abbr>}</span>
+            </div>
+            <h3><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></h3>
+            <p class="cert-vendor">{c.vendor}</p>
+            {c.priceNote && <p class="cert-note">{c.priceNote}</p>}
+            {c.tierNote && <p class="cert-note cert-tiernote">{c.tierNote}</p>}
+            <p class="cert-tracks">{c.tracks.map((t: string) => <span class="pill">{trackName[t] ?? t}</span>)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="empty" id="none" hidden>Nothing matches both filters. Try a higher price or another track.</p>
+
+  <section class="cert-about prose">
+    <h2>How to read this</h2>
+    <ul>
+      <li><strong>Tier</strong> (S to D) is a summary of the public tier lists below. They are opinions about value for getting hired, and they disagree with each other; the note on a card says where. A dash means none of them ranks it.</li>
+      <li><strong>Price</strong> is the list price in US dollars for one exam attempt{data.checked && <>, checked on {data.checked}</>}. An asterisk means I could not confirm it on the vendor's own page. Vouchers, student rates and regional pricing can be much lower, so check before you pay.</li>
+      <li><strong>No certificate replaces practice.</strong> One cert per stage plus labs beats collecting five.</li>
+    </ul>
+    {data.sources.length > 0 && <>
+      <h2>Tier list sources</h2>
+      <ul>{(data.sources as any[]).map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.note && <> — {s.note}</>}</li>)}</ul>
+    </>}
+  </section>
+</Base>
+
+<script>
+  const state = { track: 'all', price: 'any' };
+  const certs = [...document.querySelectorAll<HTMLElement>('.cert')];
+  const apply = () => {
+    let shown = 0;
+    certs.forEach((c) => {
+      const okTrack = state.track === 'all' || c.dataset.tracks!.split(' ').includes(state.track);
+      const p = c.dataset.price === '' ? null : Number(c.dataset.price);
+      const okPrice = state.price === 'any' || (p !== null && (state.price === '0' ? p === 0 : p < Number(state.price)));
+      c.hidden = !(okTrack && okPrice);
+      if (!c.hidden) shown++;
+    });
+    document.querySelectorAll<HTMLElement>('.stage').forEach((s) => { s.hidden = !s.querySelector('.cert:not([hidden])'); });
+    document.querySelector('#count')!.textContent = `${shown} certification${shown === 1 ? '' : 's'}`;
+    document.querySelector<HTMLElement>('#none')!.hidden = shown > 0;
+  };
+  document.querySelector('#filters')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+    if (!b) return;
+    const key = b.dataset.track !== undefined ? 'track' : 'price';
+    state[key] = b.dataset[key]!;
+    b.parentElement!.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  });
+  apply();
+</script>

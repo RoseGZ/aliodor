@@ -39,6 +39,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
               {sections[key].title}
             </a>
           ))}
+          <a href={url('/certs/')} aria-current={current === 'certs' ? 'page' : undefined}>Certs</a>
           <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
         </nav>
       </div>

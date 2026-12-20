@@ -1,0 +1,1072 @@
+{
+ "checked": "20 December 2026",
+ "sources": [
+  {
+   "name": "StationX: Cybersecurity Certifications for Beginners, ranked (Oct 2026)",
+   "url": "https://app.stationx.net/articles/cybersecurity-certifications-for-beginners",
+   "note": "beginner certs only, tiers S to C. StationX sells training, so it is not neutral."
+  },
+  {
+   "name": "Mad Hat: Cybersecurity Certificate Tier List (YouTube)",
+   "url": "https://www.youtube.com/watch?v=YeWYlp9JP6g",
+   "note": "one creator's opinion, S to F. Placements taken from a written summary of the video."
+  },
+  {
+   "name": "Symoné B. Tech: Best Tech Certifications to Get in 2026 (YouTube)",
+   "url": "https://www.youtube.com/watch?v=9GrG-nqKnlU",
+   "note": "one creator's opinion across all of tech. Placements taken from a written summary; only the unambiguous ones are used."
+  },
+  {
+   "name": "SimeonOnSecurity: Cybersecurity Certifications Comparison 2026 (May 2026)",
+   "url": "https://simeononsecurity.com/articles/cybersecurity-certifications-comparison-guide-2026/",
+   "note": "scores on hireability, cost, rigour and future readiness, mostly per vendor family rather than per cert."
+  },
+  {
+   "name": "Paul Jerimy: Security Certification Roadmap",
+   "url": "https://pauljerimy.com/security-certification-roadmap/",
+   "note": "used only for the Start / Build / Specialise level, not for tiers. It ranks difficulty, not value."
+  }
+ ],
+ "certs": [
+  {
+   "id": "isc2-cc",
+   "name": "Certified in Cybersecurity (CC)",
+   "vendor": "ISC2",
+   "url": "https://www.isc2.org/certifications/cc",
+   "tracks": [
+    "foundation",
+    "soc",
+    "grc"
+   ],
+   "level": "entry",
+   "priceUSD": 199,
+   "priceNote": "Exam only, Americas price. No longer free: StationX reports the free programme closed to new entrants 20 May 2026. $50/yr maintenance fee for CC-only holders.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "StationX: B; Mad Hat: F. Range B to F; summary C because the two lists disagree sharply, and both date from when it was free or cheaper."
+  },
+  {
+   "id": "google-cybersecurity-certificate",
+   "name": "Google Cybersecurity Professional Certificate",
+   "vendor": "Google / Coursera",
+   "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+   "tracks": [
+    "foundation",
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 294,
+   "priceNote": "A subscription, not an exam: $49 a month. $294 is six months at Coursera's stated pace; finishing faster costs less. Financial aid available.",
+   "priceVerified": true,
+   "tier": "D",
+   "tierNote": "Symoné B. Tech: F (single source). Shown as D, the lowest tier here."
+  },
+  {
+   "id": "cisco-intro-cybersecurity",
+   "name": "Introduction to Cybersecurity (NetAcad badge)",
+   "vendor": "Cisco Networking Academy",
+   "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Free online course with a badge. Not a proctored certification.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "cisco-ccst-cybersecurity",
+   "name": "CCST Cybersecurity (100-160)",
+   "vendor": "Cisco",
+   "url": "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccst-cybersecurity.html",
+   "tracks": [
+    "foundation",
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 125,
+   "priceNote": "Exam only.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "fortinet-fcf-cybersecurity",
+   "name": "Fortinet Certified Fundamentals (FCF) Cybersecurity",
+   "vendor": "Fortinet Training Institute",
+   "url": "https://training.fortinet.com/local/staticpage/view.php?page=fcf_cybersecurity",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Fortinet's pages say self-paced courses are free but never print an exam price. Free exam and certificate is reported by StationX (checked 29 Aug 2026) and a Fortinet community thread. Valid 2 years.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "fortinet-fca-cybersecurity",
+   "name": "Fortinet Certified Associate (FCA) Cybersecurity",
+   "vendor": "Fortinet Training Institute",
+   "url": "https://training.fortinet.com/",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "A Fortinet community post says FCA courses and exams are free; one third-party guide says the cost 'varies'. Sources conflict and the vendor states no price.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "microsoft-sc-900",
+   "name": "Security, Compliance, and Identity Fundamentals (SC-900)",
+   "vendor": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+   "tracks": [
+    "foundation",
+    "cloud",
+    "grc"
+   ],
+   "level": "entry",
+   "priceUSD": 99,
+   "priceNote": "Exam only. Microsoft's page only says the price depends on country. $99 US is from StationX (Oct 2026) and other third parties. Does not expire.",
+   "priceVerified": false,
+   "tier": "C",
+   "tierNote": "StationX: C (single source)."
+  },
+  {
+   "id": "microsoft-sc-200",
+   "name": "Security Operations Analyst Associate (SC-200)",
+   "vendor": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/security-operations-analyst/",
+   "tracks": [
+    "soc",
+    "cloud"
+   ],
+   "level": "intermediate",
+   "priceUSD": 165,
+   "priceNote": "Exam only. $165 US is from third-party guides; Microsoft's page shows no figure. Free annual online renewal.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "microsoft-sc-500",
+   "name": "Cloud and AI Security Engineer Associate (SC-500)",
+   "vendor": "Microsoft",
+   "url": "https://learn.microsoft.com/en-us/credentials/certifications/cloud-and-ai-security-engineer-associate/",
+   "tracks": [
+    "cloud"
+   ],
+   "level": "intermediate",
+   "priceUSD": 165,
+   "priceNote": "Exam only. Replaces AZ-500, which was retired on 31 Aug 2026. $165 is the usual US price for associate exams; Microsoft's page shows no figure.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "aws-cloud-practitioner",
+   "name": "AWS Certified Cloud Practitioner",
+   "vendor": "AWS",
+   "url": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+   "tracks": [
+    "foundation",
+    "cloud"
+   ],
+   "level": "entry",
+   "priceUSD": 100,
+   "priceNote": "Exam only.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "aws-security-specialty",
+   "name": "AWS Certified Security - Specialty",
+   "vendor": "AWS",
+   "url": "https://aws.amazon.com/certification/certified-security-specialty/",
+   "tracks": [
+    "cloud"
+   ],
+   "level": "advanced",
+   "priceUSD": 300,
+   "priceNote": "Exam only.",
+   "priceVerified": true,
+   "tier": "S",
+   "tierNote": "SimeonOnSecurity: S, as a combined AWS and Azure score of 9.4 (single source)."
+  },
+  {
+   "id": "gcp-professional-cloud-security-engineer",
+   "name": "Professional Cloud Security Engineer",
+   "vendor": "Google Cloud",
+   "url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+   "tracks": [
+    "cloud"
+   ],
+   "level": "advanced",
+   "priceUSD": 200,
+   "priceNote": "Exam only, plus tax.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "Mad Hat: C (single source). SimeonOnSecurity lists it without a tier."
+  },
+  {
+   "id": "csa-ccsk",
+   "name": "Certificate of Cloud Security Knowledge (CCSK)",
+   "vendor": "Cloud Security Alliance",
+   "url": "https://cloudsecurityalliance.org/education/ccsk",
+   "tracks": [
+    "cloud",
+    "grc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 445,
+   "priceNote": "Exam token; includes two attempts usable within 2 years. No renewal fee stated.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Mad Hat: S; SimeonOnSecurity: B. Summary A as the midpoint."
+  },
+  {
+   "id": "isc2-ccsp",
+   "name": "Certified Cloud Security Professional (CCSP)",
+   "vendor": "ISC2",
+   "url": "https://www.isc2.org/certifications/ccsp",
+   "tracks": [
+    "cloud",
+    "grc"
+   ],
+   "level": "advanced",
+   "priceUSD": 599,
+   "priceNote": "Exam only. $135/yr maintenance fee. Experience requirement applies.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Mad Hat: A (single source). SimeonOnSecurity lists it without a tier."
+  },
+  {
+   "id": "comptia-a-plus",
+   "name": "CompTIA A+",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/a/",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 548,
+   "priceNote": "Two exams required at $274 each. Third-party figure (Training Camp, 23 Nov 2026). Student discounts via CompTIA Academic Store.",
+   "priceVerified": false,
+   "tier": "D",
+   "tierNote": "Mad Hat: F; Symoné B. Tech: F. Shown as D, the lowest tier here."
+  },
+  {
+   "id": "comptia-network-plus",
+   "name": "CompTIA Network+",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/network/",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 399,
+   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceVerified": false,
+   "tier": "D",
+   "tierNote": "Mad Hat: D (single source)."
+  },
+  {
+   "id": "comptia-security-plus",
+   "name": "CompTIA Security+",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/security/",
+   "tracks": [
+    "foundation",
+    "soc",
+    "grc"
+   ],
+   "level": "entry",
+   "priceUSD": 439,
+   "priceNote": "Exam only. $439 from StationX (Oct 2026) and Training Camp (23 Nov 2026); not shown on CompTIA's page. Renewal every 3 years via CE fees.",
+   "priceVerified": false,
+   "tier": "A",
+   "tierNote": "StationX: S; Mad Hat: A; SimeonOnSecurity: A (7.4); Symoné B. Tech: B. Range S to B; summary A as the majority placement."
+  },
+  {
+   "id": "comptia-cysa-plus",
+   "name": "CompTIA CySA+",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/",
+   "tracks": [
+    "soc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 439,
+   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceVerified": false,
+   "tier": "C",
+   "tierNote": "Mad Hat: C; Symoné B. Tech: C."
+  },
+  {
+   "id": "comptia-pentest-plus",
+   "name": "CompTIA PenTest+",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/pentest/",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 439,
+   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceVerified": false,
+   "tier": "D",
+   "tierNote": "Mad Hat: D; Symoné B. Tech: D."
+  },
+  {
+   "id": "comptia-securityx",
+   "name": "CompTIA SecurityX (formerly CASP+)",
+   "vendor": "CompTIA",
+   "url": "https://www.comptia.org/en-us/certifications/securityx/",
+   "tracks": [
+    "grc",
+    "soc"
+   ],
+   "level": "advanced",
+   "priceUSD": 544,
+   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceVerified": false,
+   "tier": "B",
+   "tierNote": "Mad Hat: B (as CASP+); Symoné B. Tech: B."
+  },
+  {
+   "id": "thm-sal1",
+   "name": "Security Analyst Level 1 (SAL1)",
+   "vendor": "TryHackMe",
+   "url": "https://tryhackme.com/certification/security-analyst-level-1",
+   "tracks": [
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 349,
+   "priceNote": "Exam with one free retake. Pricing is localised; 25% off for premium subscribers.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "SimeonOnSecurity: C (4.4) for TryHackMe certifications as a group, citing no job-posting recognition (single source, vendor-level)."
+  },
+  {
+   "id": "thm-pt1",
+   "name": "Junior Penetration Tester (PT1)",
+   "vendor": "TryHackMe",
+   "url": "https://tryhackme.com/certification/junior-penetration-tester",
+   "tracks": [
+    "red",
+    "appsec"
+   ],
+   "level": "entry",
+   "priceUSD": 349,
+   "priceNote": "Exam with one free retake. Pricing is localised; subscriber discount available.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "SimeonOnSecurity: C for TryHackMe certifications as a group (single source, vendor-level)."
+  },
+  {
+   "id": "centri-btl1",
+   "name": "Blue Team Level 1 (BTL1)",
+   "vendor": "Centri (formerly Security Blue Team)",
+   "url": "https://www.centri.org/certifications/blue-team-level-1",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "entry",
+   "priceUSD": 530,
+   "priceNote": "List price is £399, about $530. Includes 4 months of training, labs, one exam and one free resit. Often discounted.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "SimeonOnSecurity: B (6.5); Mad Hat: D. Summary C as the midpoint."
+  },
+  {
+   "id": "centri-btl2",
+   "name": "Blue Team Level 2 (BTL2)",
+   "vendor": "Centri (formerly Security Blue Team)",
+   "url": "https://www.centri.org/certifications/blue-team-level-2",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "advanced",
+   "priceUSD": 2650,
+   "priceNote": "List price is £1,999, about $2,650. Includes 5 months of training, labs and exam. Often heavily discounted.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B (5.8) (single source)."
+  },
+  {
+   "id": "cyberdefenders-ccdl1",
+   "name": "Certified CyberDefender Level 1 (CCDL1)",
+   "vendor": "CyberDefenders",
+   "url": "https://cyberdefenders.org/certifications/certified-cyberdefender-level1/",
+   "tracks": [
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 600,
+   "priceNote": "Bundle of training, labs and two exam attempts. An exam-only option exists but its price was not shown. 10% off with a Pro subscription; student discount exists.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "cyberdefenders-ccdl2",
+   "name": "Certified CyberDefender Level 2 (CCDL2, formerly CCD)",
+   "vendor": "CyberDefenders",
+   "url": "https://cyberdefenders.org/blueteam-training/courses/certified-cyberdefender",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "intermediate",
+   "priceUSD": 1700,
+   "priceNote": "Bundle of training, labs and two exam attempts. Exam-only price not shown. SimeonOnSecurity quoted $850 in May 2026, so either the price rose or that was exam-only.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "SimeonOnSecurity: A (8.0) (single source)."
+  },
+  {
+   "id": "htb-cdsa",
+   "name": "HTB Certified Defensive Security Analyst (CDSA)",
+   "vendor": "Hack The Box",
+   "url": "https://academy.hackthebox.com/preview/certifications",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "intermediate",
+   "priceUSD": 550,
+   "priceNote": "Exam voucher only. Check on Hack The Box whether the Academy path must be finished first; that needs a subscription.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "htb-cpts",
+   "name": "HTB Certified Penetration Testing Specialist (CPTS)",
+   "vendor": "Hack The Box",
+   "url": "https://academy.hackthebox.com/preview/certifications",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 550,
+   "priceNote": "Exam voucher only. Check on Hack The Box whether the Academy path must be finished first; that needs a subscription.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "SimeonOnSecurity: A (scored 7.8 in one place and 8.2 in another) (single source)."
+  },
+  {
+   "id": "htb-cwes",
+   "name": "HTB Certified Web Exploitation Specialist (CWES)",
+   "vendor": "Hack The Box",
+   "url": "https://academy.hackthebox.com/preview/certifications",
+   "tracks": [
+    "appsec",
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 550,
+   "priceNote": "Exam voucher only.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "htb-cwee",
+   "name": "HTB Certified Web Exploitation Expert (CWEE)",
+   "vendor": "Hack The Box",
+   "url": "https://academy.hackthebox.com/preview/certifications",
+   "tracks": [
+    "appsec"
+   ],
+   "level": "advanced",
+   "priceUSD": 1400,
+   "priceNote": "Exam voucher only.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "tcm-pjpt",
+   "name": "Practical Junior Penetration Tester (PJPT)",
+   "vendor": "TCM Security",
+   "url": "https://certifications.tcm-sec.com/pjpt/",
+   "tracks": [
+    "red"
+   ],
+   "level": "entry",
+   "priceUSD": 249,
+   "priceNote": "Includes training (12 months) and one free retake. 20% off for students, military and first responders.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "tcm-pnpt",
+   "name": "Practical Network Penetration Tester (PNPT)",
+   "vendor": "TCM Security",
+   "url": "https://certifications.tcm-sec.com/pnpt/",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 499,
+   "priceNote": "Includes 12 months of training and one free retake. 20% student discount. SimeonOnSecurity quoted $399 in May 2026.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B (6.2) (single source)."
+  },
+  {
+   "id": "tcm-psaa",
+   "name": "Practical SOC Analyst Associate (PSAA)",
+   "vendor": "TCM Security",
+   "url": "https://certifications.tcm-sec.com/psaa/",
+   "tracks": [
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 249,
+   "priceNote": "Includes 30+ hours of training (12 months) and one free retake. 20% student discount.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "tcm-pwpa",
+   "name": "Practical Web Pentest Associate (PWPA)",
+   "vendor": "TCM Security",
+   "url": "https://certifications.tcm-sec.com/pwpa/",
+   "tracks": [
+    "appsec",
+    "red"
+   ],
+   "level": "entry",
+   "priceUSD": 249,
+   "priceNote": "Voucher with one free retake. 20% student discount.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "ine-ejpt",
+   "name": "eLearnSecurity Junior Penetration Tester (eJPT)",
+   "vendor": "INE Security",
+   "url": "https://ine.com/security/certifications/ejpt-certification",
+   "tracks": [
+    "red"
+   ],
+   "level": "entry",
+   "priceUSD": 249,
+   "priceNote": "INE's pages hide prices until checkout. $249 is the figure in StationX (Dec 2026), SimeonOnSecurity and others. INE's page says an INE subscription is also needed. Voucher includes one free retake. Frequent sales.",
+   "priceVerified": false,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B (6.8) (single source)."
+  },
+  {
+   "id": "ine-ecppt",
+   "name": "eLearnSecurity Certified Professional Penetration Tester (eCPPT)",
+   "vendor": "INE Security",
+   "url": "https://ine.com/security/certifications/ecppt-certification",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": null,
+   "priceNote": "The voucher is sold only with an INE Premium subscription, so the real cost is voucher plus subscription. No reliable current figure found.",
+   "priceVerified": false,
+   "tier": "C",
+   "tierNote": "SimeonOnSecurity: C (4.5) for 'advanced INE certs' as a group (single source)."
+  },
+  {
+   "id": "ine-ewpt",
+   "name": "eLearnSecurity Web Application Penetration Tester (eWPT)",
+   "vendor": "INE Security",
+   "url": "https://ine.com/security/certifications/ewpt-certification",
+   "tracks": [
+    "appsec",
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": null,
+   "priceNote": "The voucher is sold only with an INE Premium subscription, so the real cost is voucher plus subscription. No reliable current figure found.",
+   "priceVerified": false,
+   "tier": "C",
+   "tierNote": "SimeonOnSecurity: C for 'advanced INE certs' as a group (single source)."
+  },
+  {
+   "id": "offsec-oscp",
+   "name": "OSCP / OSCP+ (PEN-200)",
+   "vendor": "OffSec",
+   "url": "https://www.offsec.com/courses/pen-200/",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 1749,
+   "priceNote": "Course + Cert Bundle: 90 days of labs and one attempt. Standalone exam is $1,699. Learn One is $2,199/yr with two attempts. OSCP+ expires after 3 years; plain OSCP does not.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Symoné B. Tech: S; Mad Hat: A; SimeonOnSecurity: A (7.1). Summary A (two of three; SimeonOnSecurity marks it down on cost)."
+  },
+  {
+   "id": "offsec-oswe",
+   "name": "OSWE (WEB-300)",
+   "vendor": "OffSec",
+   "url": "https://www.offsec.com/courses/web-300/",
+   "tracks": [
+    "appsec",
+    "red"
+   ],
+   "level": "advanced",
+   "priceUSD": 1749,
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "offsec-osep",
+   "name": "OSEP (PEN-300)",
+   "vendor": "OffSec",
+   "url": "https://www.offsec.com/courses/pen-300/",
+   "tracks": [
+    "red"
+   ],
+   "level": "advanced",
+   "priceUSD": 1749,
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "offsec-osda",
+   "name": "OSDA (SOC-200)",
+   "vendor": "OffSec",
+   "url": "https://www.offsec.com/courses/soc-200/",
+   "tracks": [
+    "soc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 1749,
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "zeropoint-crto",
+   "name": "Certified Red Team Operator (CRTO)",
+   "vendor": "Zero-Point Security",
+   "url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 530,
+   "priceNote": "£399 with the exam included, about $530, taken from third-party write-ups. Unlimited free exam attempts.",
+   "priceVerified": false,
+   "tier": "A",
+   "tierNote": "SimeonOnSecurity: A (8.2) (single source)."
+  },
+  {
+   "id": "altered-crtp",
+   "name": "Certified Red Team Professional (CRTP)",
+   "vendor": "Altered Security",
+   "url": "https://www.alteredsecurity.com/adlab",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 249,
+   "priceNote": "30 days of lab, course material and one exam attempt. 60 days is $379, 90 days is $499. Retake $99.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "altered-crte",
+   "name": "Certified Red Team Expert (CRTE)",
+   "vendor": "Altered Security",
+   "url": "https://www.alteredsecurity.com/redteamlab",
+   "tracks": [
+    "red"
+   ],
+   "level": "advanced",
+   "priceUSD": 299,
+   "priceNote": "30 days of lab and one exam attempt. 60 days is $499, 90 days is $699.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "portswigger-bscp",
+   "name": "Burp Suite Certified Practitioner (BSCP)",
+   "vendor": "PortSwigger",
+   "url": "https://portswigger.net/web-security/certification",
+   "tracks": [
+    "appsec"
+   ],
+   "level": "intermediate",
+   "priceUSD": 99,
+   "priceNote": "$99 is from StationX (Aug and Dec 2026). The vendor confirms an active Burp Suite Professional subscription is required; StationX puts that at $499/yr, so first-time cost is about $598. Training is free.",
+   "priceVerified": false,
+   "tier": "A",
+   "tierNote": "SimeonOnSecurity: A, though it scores it 9.2, which is S by SimeonOnSecurity's own scale (single source)."
+  },
+  {
+   "id": "apisec-university",
+   "name": "APIsec University certificates (e.g. API Penetration Testing, OWASP API Top 10)",
+   "vendor": "APIsec University",
+   "url": "https://au.apisec.ai/",
+   "tracks": [
+    "appsec"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Free courses with a completion certificate; not proctored exams.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "ec-council-ceh",
+   "name": "Certified Ethical Hacker (CEH)",
+   "vendor": "EC-Council",
+   "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 1199,
+   "priceNote": "$1,199 for a Pearson VUE voucher or $950 at an EC-Council exam centre, plus a $100 application fee without official training. Figures from 2024-2025 sources.",
+   "priceVerified": false,
+   "tier": "C",
+   "tierNote": "Mad Hat: C; SimeonOnSecurity: C (4.8); Symoné B. Tech: F. Summary C."
+  },
+  {
+   "id": "isc2-sscp",
+   "name": "Systems Security Certified Practitioner (SSCP)",
+   "vendor": "ISC2",
+   "url": "https://www.isc2.org/certifications/sscp",
+   "tracks": [
+    "foundation",
+    "soc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 249,
+   "priceNote": "Exam only. $135/yr maintenance fee.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "StationX: A; Mad Hat: D. Range A to D; summary B is a low-confidence midpoint that leans to StationX, the more recent, beginner-specific list."
+  },
+  {
+   "id": "isc2-cissp",
+   "name": "CISSP",
+   "vendor": "ISC2",
+   "url": "https://www.isc2.org/certifications/cissp",
+   "tracks": [
+    "grc"
+   ],
+   "level": "advanced",
+   "priceUSD": 749,
+   "priceNote": "Exam only. $135/yr maintenance fee. Five years of experience needed for full certification.",
+   "priceVerified": true,
+   "tier": "S",
+   "tierNote": "Mad Hat: S; Symoné B. Tech: S; SimeonOnSecurity: A (8.5, which is S by SimeonOnSecurity's own stated threshold). Summary S."
+  },
+  {
+   "id": "isaca-cisa",
+   "name": "CISA",
+   "vendor": "ISACA",
+   "url": "https://www.isaca.org/credentialing/cisa",
+   "tracks": [
+    "grc"
+   ],
+   "level": "advanced",
+   "priceUSD": 760,
+   "priceNote": "Non-member exam fee; $575 for members. Plus $50 application fee. Annual maintenance fee exists but was not on the page.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Mad Hat: A; SimeonOnSecurity: A for GRC roles and C for technical roles; Symoné B. Tech: B. Summary A within the GRC track."
+  },
+  {
+   "id": "isaca-cism",
+   "name": "CISM",
+   "vendor": "ISACA",
+   "url": "https://www.isaca.org/credentialing/cism",
+   "tracks": [
+    "grc"
+   ],
+   "level": "advanced",
+   "priceUSD": 760,
+   "priceNote": "Non-member exam fee; $575 for members.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Mad Hat: A; SimeonOnSecurity: A for GRC roles and C for technical roles."
+  },
+  {
+   "id": "isaca-crisc",
+   "name": "CRISC",
+   "vendor": "ISACA",
+   "url": "https://www.isaca.org/credentialing/crisc",
+   "tracks": [
+    "grc"
+   ],
+   "level": "advanced",
+   "priceUSD": 760,
+   "priceNote": "Non-member exam fee; $575 for members.",
+   "priceVerified": true,
+   "tier": "A",
+   "tierNote": "Mad Hat: A, grouped with the other ISACA certs (single source)."
+  },
+  {
+   "id": "giac-gsec",
+   "name": "GIAC Security Essentials (GSEC)",
+   "vendor": "GIAC / SANS",
+   "url": "https://www.giac.org/certifications/security-essentials-gsec/",
+   "tracks": [
+    "foundation",
+    "soc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 999,
+   "priceNote": "Exam attempt without SANS training. Retake $899; renewal $499 every 4 years. The SANS course is optional and costs roughly $8,000+ extra per third parties.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "StationX: A; SimeonOnSecurity: B (6.8, GIAC family); Mad Hat: B (GIAC grouped). Summary B, mainly on cost."
+  },
+  {
+   "id": "giac-gcih",
+   "name": "GIAC Certified Incident Handler (GCIH)",
+   "vendor": "GIAC / SANS",
+   "url": "https://www.giac.org/certifications/certified-incident-handler-gcih/",
+   "tracks": [
+    "dfir",
+    "soc"
+   ],
+   "level": "intermediate",
+   "priceUSD": 999,
+   "priceNote": "Exam attempt without training. Retake $899; renewal $499.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B; Mad Hat: B (both GIAC as a family)."
+  },
+  {
+   "id": "giac-gcfa",
+   "name": "GIAC Certified Forensic Analyst (GCFA)",
+   "vendor": "GIAC / SANS",
+   "url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/",
+   "tracks": [
+    "dfir"
+   ],
+   "level": "advanced",
+   "priceUSD": 999,
+   "priceNote": "Exam attempt without training.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B; Mad Hat: B (both GIAC as a family)."
+  },
+  {
+   "id": "giac-gpen",
+   "name": "GIAC Penetration Tester (GPEN)",
+   "vendor": "GIAC / SANS",
+   "url": "https://www.giac.org/certifications/penetration-tester-gpen/",
+   "tracks": [
+    "red"
+   ],
+   "level": "intermediate",
+   "priceUSD": 999,
+   "priceNote": "Exam attempt without training.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B; Mad Hat: B (both GIAC as a family)."
+  },
+  {
+   "id": "giac-gcia",
+   "name": "GIAC Certified Intrusion Analyst (GCIA)",
+   "vendor": "GIAC / SANS",
+   "url": "https://www.giac.org/certifications/certified-intrusion-analyst-gcia/",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "advanced",
+   "priceUSD": 999,
+   "priceNote": "Exam attempt without training.",
+   "priceVerified": true,
+   "tier": "B",
+   "tierNote": "SimeonOnSecurity: B; Mad Hat: B (both GIAC as a family)."
+  },
+  {
+   "id": "pecb-iso27001-lead-implementer",
+   "name": "ISO/IEC 27001 Lead Implementer",
+   "vendor": "PECB (other bodies also issue it)",
+   "url": "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer",
+   "tracks": [
+    "grc"
+   ],
+   "level": "intermediate",
+   "priceUSD": null,
+   "priceNote": "PECB publishes no price; exam and certification fees are bundled into the training, sold via resellers. Reseller eLearning-plus-exam listings were about $1,144 to $1,160 (Global Knowledge, regional, undated). Free retake within 12 months.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "pecb-iso27001-lead-auditor",
+   "name": "ISO/IEC 27001 Lead Auditor",
+   "vendor": "PECB (other bodies also issue it)",
+   "url": "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor",
+   "tracks": [
+    "grc"
+   ],
+   "level": "intermediate",
+   "priceUSD": null,
+   "priceNote": "Same model as Lead Implementer. One reseller eLearning-plus-exam listing was $1,078 (Global Knowledge, undated).",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "mcsi-certifications",
+   "name": "MCSI certifications (e.g. Certified Blue Teamer, DFIR Specialist, Penetration Tester)",
+   "vendor": "Mosse Cyber Security Institute",
+   "url": "https://www.mosse-institute.com/certifications.html",
+   "tracks": [
+    "soc",
+    "dfir",
+    "red",
+    "grc",
+    "cloud"
+   ],
+   "level": "intermediate",
+   "priceUSD": 699,
+   "priceNote": "List price for most; some are $595 and beginner ones $450. Training and assessment are one purchase.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "opswat-intro-cip",
+   "name": "Introduction to Critical Infrastructure Protection",
+   "vendor": "OPSWAT Academy",
+   "url": "https://www.opswatacademy.com/courses/introduction-to-cip",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Reported free at checkout through the Enroll link's coupon, though listed at $50 (StationX, Aug 2026). Completion certificate, valid one year.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "splunk-core-certified-user",
+   "name": "Splunk Core Certified User",
+   "vendor": "Splunk",
+   "url": "https://www.splunk.com/en_us/training/certification-track/splunk-core-certified-user.html",
+   "tracks": [
+    "soc"
+   ],
+   "level": "entry",
+   "priceUSD": 130,
+   "priceNote": "Per exam attempt.",
+   "priceVerified": true,
+   "tier": "C",
+   "tierNote": "Symoné B. Tech: C, ranked together with Splunk Power User (single source)."
+  },
+  {
+   "id": "centri-btja",
+   "name": "Blue Team Junior Analyst Pathway (BTJA)",
+   "vendor": "Centri (formerly Security Blue Team)",
+   "url": "https://www.centri.org/courses/blue-team-junior-analyst-pathway-bundle",
+   "tracks": [
+    "soc",
+    "dfir",
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Six free intro courses with a certificate of completion; not a proctored exam.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "offsec-klcp",
+   "name": "Kali Linux Certified Professional (KLCP, PEN-103)",
+   "vendor": "OffSec",
+   "url": "https://www.offsec.com/courses/pen-103/",
+   "tracks": [
+    "foundation",
+    "red"
+   ],
+   "level": "entry",
+   "priceUSD": null,
+   "priceNote": "The PEN-103 course is free. The exam is a separate purchase and OffSec shows no price; one third-party source says $150.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "secops-cnsp",
+   "name": "Certified Network Security Practitioner (CNSP)",
+   "vendor": "The SecOps Group (pentestingexams.com)",
+   "url": "https://pentestingexams.com/certifications/essentials/certified-network-security-practitioner/",
+   "tracks": [
+    "foundation",
+    "red"
+   ],
+   "level": "entry",
+   "priceUSD": 133,
+   "priceNote": "List price is £100, about $133. The vendor's page advertised a 75%-off code, which makes it about $33.",
+   "priceVerified": true,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "attackiq-academy",
+   "name": "AttackIQ Academy badges (e.g. Foundations of Operationalizing MITRE ATT&CK)",
+   "vendor": "AttackIQ",
+   "url": "https://www.academy.attackiq.com/",
+   "tracks": [
+    "soc",
+    "dfir"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Free courses with badges and CPE credits per StationX (29 Aug 2026). Not checked on the vendor site. Badges, not proctored exams.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  },
+  {
+   "id": "ibm-cybersecurity-fundamentals",
+   "name": "IBM Cybersecurity Fundamentals (SkillsBuild badge)",
+   "vendor": "IBM SkillsBuild",
+   "url": "https://skillsbuild.org/",
+   "tracks": [
+    "foundation"
+   ],
+   "level": "entry",
+   "priceUSD": 0,
+   "priceNote": "Free Credly badge with 80% on the final assessment per StationX (29 Aug 2026). Not checked on the vendor site.",
+   "priceVerified": false,
+   "tier": null,
+   "tierNote": ""
+  }
+ ]
+}
