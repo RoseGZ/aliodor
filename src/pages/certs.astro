@@ -57,6 +57,11 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
     <div class="chips" role="group" aria-label="Price">
       {prices.map(([v, l], i) => <button type="button" class="chip chip-price" data-price={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
     </div>
+    {(data.certs as any[]).some((c) => c.deal) && (
+      <div class="chips" role="group" aria-label="Offers">
+        <button type="button" class="chip chip-price" data-deal="1" aria-pressed="false">On offer</button>
+      </div>
+    )}
     <p class="cert-count" id="count" aria-live="polite"></p>
   </div>
 
@@ -65,7 +70,7 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
       <div class="stage-head"><span class="flow-n">{i + 1}</span><h2>{title}</h2><p>{blurb}</p></div>
       <ul class="certs">
         {sorted.filter((c) => c.level === level).map((c) => (
-          <li class="cert" data-tracks={c.tracks.join(' ')} data-price={c.priceUSD ?? ''}>
+          <li class="cert" data-tracks={c.tracks.join(' ')} data-price={c.priceUSD ?? ''} data-deal={c.deal ? '1' : undefined}>
             <div class="cert-top">
               {c.tier
                 ? <span class={`tier tier-${c.tier}`} title={`Tier ${c.tier} on public tier lists`}>{c.tier}</span>
@@ -74,6 +79,7 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
             </div>
             <h3><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></h3>
             <p class="cert-vendor">{c.vendor}</p>
+            {c.deal && <p class="cert-deal"><strong>Offer</strong> {c.deal}</p>}
             {c.priceNote && <p class="cert-note">{c.priceNote}</p>}
             {c.tierNote && <p class="cert-note cert-tiernote">{c.tierNote}</p>}
             <p class="cert-tracks">{c.tracks.map((t: string) => <span class="pill">{trackName[t] ?? t}</span>)}</p>
@@ -83,13 +89,14 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
       </ul>
     </section>
   ))}
-  <p class="empty" id="none" hidden>Nothing matches both filters. Try a higher price or another track.</p>
+  <p class="empty" id="none" hidden>Nothing matches these filters. Try a higher price or another track.</p>
 
   <section class="cert-about prose">
     <h2>How to read this</h2>
     <ul>
       <li><strong>Tier</strong> (S to D) is a summary of the public tier lists below. They are opinions about value for getting hired, and they disagree with each other; the note on a card says where. "Not ranked" means none of them mentions it.</li>
       <li><strong>Price</strong> is the list price in US dollars for one exam attempt{data.checked && <>, checked on {data.checked}</>}. An asterisk means I could not confirm it on the vendor's own page. Vouchers, student rates and regional pricing can be much lower, so check before you pay.</li>
+      <li><strong>Offer</strong> is a discount or free programme that was being advertised on the date above. The price shown stays the normal list price, and offers end, so confirm on the vendor's page.</li>
       <li><strong>No certificate replaces practice.</strong> One cert per stage plus labs beats collecting five.</li>
     </ul>
     {data.sources.length > 0 && <>
@@ -100,7 +107,7 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
 </Base>
 
 <script>
-  const state = { track: 'all', price: 'any' };
+  const state = { track: 'all', price: 'any', deal: false };
   const certs = [...document.querySelectorAll<HTMLElement>('.cert')];
   const apply = () => {
     let shown = 0;
@@ -108,7 +115,7 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
       const okTrack = state.track === 'all' || c.dataset.tracks!.split(' ').includes(state.track);
       const p = c.dataset.price === '' ? null : Number(c.dataset.price);
       const okPrice = state.price === 'any' || (p !== null && (state.price === '0' ? p === 0 : p < Number(state.price)));
-      c.hidden = !(okTrack && okPrice);
+      c.hidden = !(okTrack && okPrice && (!state.deal || c.dataset.deal === '1'));
       if (!c.hidden) shown++;
     });
     document.querySelectorAll<HTMLElement>('.stage').forEach((s) => { s.hidden = !s.querySelector('.cert:not([hidden])'); });
@@ -118,6 +125,12 @@ const money = (n: number | null) => (n === null ? 'Price varies' : n === 0 ? 'Fr
   document.querySelector('#filters')!.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
     if (!b) return;
+    if (b.dataset.deal !== undefined) {
+      state.deal = !state.deal;
+      b.setAttribute('aria-pressed', String(state.deal));
+      apply();
+      return;
+    }
     const key = b.dataset.track !== undefined ? 'track' : 'price';
     state[key] = b.dataset[key]!;
     b.parentElement!.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));

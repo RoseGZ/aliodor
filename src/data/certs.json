@@ -1,5 +1,5 @@
 {
- "checked": "20 December 2026",
+ "checked": "21 December 2026",
  "sources": [
   {
    "name": "StationX: Cybersecurity Certifications for Beginners, ranked (Oct 2026)",
@@ -40,7 +40,7 @@
    ],
    "level": "entry",
    "priceUSD": 199,
-   "priceNote": "Exam only, Americas price. No longer free: StationX reports the free programme closed to new entrants 20 May 2026. $50/yr maintenance fee for CC-only holders.",
+   "priceNote": "Exam only, Americas price. No longer free: ISC2's One Million Certified in Cybersecurity programme closed to new entrants on 20 May 2026, and people already enrolled must sit the exam by 31 December 2026. $50/yr maintenance fee for CC-only holders.",
    "priceVerified": true,
    "tier": "C",
    "tierNote": "StationX: B; Mad Hat: F. Range B to F; summary C because the two lists disagree sharply, and both date from when it was free or cheaper."
@@ -58,6 +58,7 @@
    "priceUSD": 294,
    "priceNote": "A subscription, not an exam: $49 a month. $294 is six months at Coursera's stated pace; finishing faster costs less. Financial aid available.",
    "priceVerified": true,
+   "deal": "Coursera Plus, which includes this certificate, is 50% off for a year for new subscribers in Europe (€171 instead of €354) until 2 February 2027.",
    "tier": "D",
    "tierNote": "Symoné B. Tech: F (single source). Shown as D, the lowest tier here."
   },
@@ -94,30 +95,30 @@
   },
   {
    "id": "fortinet-fcf-cybersecurity",
-   "name": "Fortinet Certified Fundamentals (FCF) Cybersecurity",
+   "name": "Fortinet NSE 1 and NSE 2 Cybersecurity (formerly FCF)",
    "vendor": "Fortinet Training Institute",
-   "url": "https://training.fortinet.com/local/staticpage/view.php?page=fcf_cybersecurity",
+   "url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_1",
    "tracks": [
     "foundation"
    ],
    "level": "entry",
    "priceUSD": 0,
-   "priceNote": "Fortinet's pages say self-paced courses are free but never print an exam price. Free exam and certificate is reported by StationX (checked 29 Aug 2026) and a Fortinet community thread. Valid 2 years.",
+   "priceNote": "Renamed: Fortinet stopped issuing FCF certificates on 15 July 2026 and moved to eight NSE levels; FCF holders receive NSE 1 and NSE 2. Fortinet says its self-paced courses are free but prints no exam price. Free exams were reported by StationX (29 Aug 2026) and are still described as free in third-party guides. Valid 2 years.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
   },
   {
    "id": "fortinet-fca-cybersecurity",
-   "name": "Fortinet Certified Associate (FCA) Cybersecurity",
+   "name": "Fortinet NSE 3 Cybersecurity (formerly FCA)",
    "vendor": "Fortinet Training Institute",
-   "url": "https://training.fortinet.com/",
+   "url": "https://training.fortinet.com/local/staticpage/view.php?page=nse_3",
    "tracks": [
     "foundation"
    ],
    "level": "entry",
    "priceUSD": 0,
-   "priceNote": "A Fortinet community post says FCA courses and exams are free; one third-party guide says the cost 'varies'. Sources conflict and the vendor states no price.",
+   "priceNote": "Renamed: Fortinet stopped issuing FCA certificates on 15 July 2026; FCA holders receive NSE 3. The exam (FortiGate Operator) is taken online at the end of the free course. Fortinet prints no price for it, and third-party guides say 'free to low cost', so treat free as unconfirmed.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -134,7 +135,7 @@
    ],
    "level": "entry",
    "priceUSD": 99,
-   "priceNote": "Exam only. Microsoft's page only says the price depends on country. $99 US is from StationX (Oct 2026) and other third parties. Does not expire.",
+   "priceNote": "Exam only. Microsoft's page only says the price depends on country. $99 US is from MSCertQuiz (2 Oct 2026), StationX (Oct 2026) and other third parties. Students get academic pricing in most countries. Does not expire.",
    "priceVerified": false,
    "tier": "C",
    "tierNote": "StationX: C (single source)."
@@ -150,7 +151,7 @@
    ],
    "level": "intermediate",
    "priceUSD": 165,
-   "priceNote": "Exam only. $165 US is from third-party guides; Microsoft's page shows no figure. Free annual online renewal.",
+   "priceNote": "Exam only. $165 US is from MSCertQuiz (2 Oct 2026) and other third-party guides; Microsoft's page shows no figure. Students get academic pricing in most countries. Free annual online renewal.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -165,7 +166,7 @@
    ],
    "level": "intermediate",
    "priceUSD": 165,
-   "priceNote": "Exam only. Replaces AZ-500, which was retired on 31 Aug 2026. $165 is the usual US price for associate exams; Microsoft's page shows no figure.",
+   "priceNote": "Exam only. Replaces AZ-500, which was retired on 31 Aug 2026. $165 US is from MSCertQuiz (2 Oct 2026); Microsoft's page shows no figure. Students get academic pricing in most countries.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -181,7 +182,7 @@
    ],
    "level": "entry",
    "priceUSD": 100,
-   "priceNote": "Exam only.",
+   "priceNote": "Exam only. Verified university students can earn a free foundational exam voucher through AWS Student Rewards (announced 20 Aug 2026).",
    "priceVerified": true,
    "tier": null,
    "tierNote": ""
@@ -196,7 +197,7 @@
    ],
    "level": "advanced",
    "priceUSD": 300,
-   "priceNote": "Exam only.",
+   "priceNote": "Exam only. Anyone who already holds an AWS certification gets 50% off their next AWS exam.",
    "priceVerified": true,
    "tier": "S",
    "tierNote": "SimeonOnSecurity: S, as a combined AWS and Azure score of 9.4 (single source)."
@@ -227,7 +228,7 @@
    ],
    "level": "intermediate",
    "priceUSD": 445,
-   "priceNote": "Exam token; includes two attempts usable within 2 years. No renewal fee stated.",
+   "priceNote": "Exam with a study chatbot; includes two attempts usable within 2 years. No renewal fee stated.",
    "priceVerified": true,
    "tier": "A",
    "tierNote": "Mad Hat: S; SimeonOnSecurity: B. Summary A as the midpoint."
@@ -258,7 +259,7 @@
    ],
    "level": "entry",
    "priceUSD": 548,
-   "priceNote": "Two exams required at $274 each. Third-party figure (Training Camp, 23 Nov 2026). Student discounts via CompTIA Academic Store.",
+   "priceNote": "Two exams required at $274 each. Third-party figure from StationX's CompTIA price list (21 Dec 2026); CompTIA's page shows no price. Discounts for verified students and first responders in the US, Canada and UK.",
    "priceVerified": false,
    "tier": "D",
    "tierNote": "Mad Hat: F; Symoné B. Tech: F. Shown as D, the lowest tier here."
@@ -273,7 +274,7 @@
    ],
    "level": "entry",
    "priceUSD": 399,
-   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceNote": "Exam only. Third-party figure from StationX's CompTIA price list (21 Dec 2026); CompTIA's page shows no price.",
    "priceVerified": false,
    "tier": "D",
    "tierNote": "Mad Hat: D (single source)."
@@ -290,7 +291,7 @@
    ],
    "level": "entry",
    "priceUSD": 439,
-   "priceNote": "Exam only. $439 from StationX (Oct 2026) and Training Camp (23 Nov 2026); not shown on CompTIA's page. Renewal every 3 years via CE fees.",
+   "priceNote": "Exam only. $439 from StationX's CompTIA price list (21 Dec 2026); not shown on CompTIA's page. Version 8 is current; the English version 7 exam retires on 11 June 2027. Renewal every 3 years via CE fees.",
    "priceVerified": false,
    "tier": "A",
    "tierNote": "StationX: S; Mad Hat: A; SimeonOnSecurity: A (7.4); Symoné B. Tech: B. Range S to B; summary A as the majority placement."
@@ -305,7 +306,7 @@
    ],
    "level": "intermediate",
    "priceUSD": 439,
-   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceNote": "Exam only. Third-party figure from StationX's CompTIA price list (21 Dec 2026); CompTIA's page shows no price. Version 4 is current; the English version 3 exam retires on 22 December 2026.",
    "priceVerified": false,
    "tier": "C",
    "tierNote": "Mad Hat: C; Symoné B. Tech: C."
@@ -320,7 +321,7 @@
    ],
    "level": "intermediate",
    "priceUSD": 439,
-   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceNote": "Exam only. Third-party figure from StationX's CompTIA price list (21 Dec 2026); CompTIA's page shows no price.",
    "priceVerified": false,
    "tier": "D",
    "tierNote": "Mad Hat: D; Symoné B. Tech: D."
@@ -336,7 +337,7 @@
    ],
    "level": "advanced",
    "priceUSD": 544,
-   "priceNote": "Exam only. Third-party figure (Training Camp, 23 Nov 2026).",
+   "priceNote": "Exam only. Third-party figure from StationX's CompTIA price list (21 Dec 2026); CompTIA's page shows no price.",
    "priceVerified": false,
    "tier": "B",
    "tierNote": "Mad Hat: B (as CASP+); Symoné B. Tech: B."
@@ -353,6 +354,7 @@
    "priceUSD": 349,
    "priceNote": "Exam with one free retake. Pricing is localised; 25% off for premium subscribers.",
    "priceVerified": true,
+   "deal": "20% off each certificate when bought as the analyst bundle, per the vendor's page; no end date given.",
    "tier": "C",
    "tierNote": "SimeonOnSecurity: C (4.4) for TryHackMe certifications as a group, citing no job-posting recognition (single source, vendor-level)."
   },
@@ -367,8 +369,9 @@
    ],
    "level": "entry",
    "priceUSD": 349,
-   "priceNote": "Exam with one free retake. Pricing is localised; subscriber discount available.",
+   "priceNote": "Exam with one free retake. Pricing is localised; a discount for premium subscribers is applied by code at checkout.",
    "priceVerified": true,
+   "deal": "20% off each certificate when bought as the offensive bundle with WEB1, per the vendor's page; no end date given.",
    "tier": "C",
    "tierNote": "SimeonOnSecurity: C for TryHackMe certifications as a group (single source, vendor-level)."
   },
@@ -382,8 +385,8 @@
     "dfir"
    ],
    "level": "entry",
-   "priceUSD": 530,
-   "priceNote": "List price is £399, about $530. Includes 4 months of training, labs, one exam and one free resit. Often discounted.",
+   "priceUSD": 510,
+   "priceNote": "List price is £399, about $510. Includes 4 months of training, labs, one exam and one free resit. 10% off for verified students. Often discounted; a Black Friday sale ended on 4 December.",
    "priceVerified": true,
    "tier": "C",
    "tierNote": "SimeonOnSecurity: B (6.5); Mad Hat: D. Summary C as the midpoint."
@@ -398,8 +401,8 @@
     "dfir"
    ],
    "level": "advanced",
-   "priceUSD": 2650,
-   "priceNote": "List price is £1,999, about $2,650. Includes 5 months of training, labs and exam. Often heavily discounted.",
+   "priceUSD": 2560,
+   "priceNote": "List price is £1,999, about $2,560. Includes 5 months of training, labs and exam. 10% off for verified students. Often heavily discounted; a 40% Black Friday sale ended on 4 December.",
    "priceVerified": true,
    "tier": "B",
    "tierNote": "SimeonOnSecurity: B (5.8) (single source)."
@@ -414,7 +417,7 @@
    ],
    "level": "entry",
    "priceUSD": 600,
-   "priceNote": "Bundle of training, labs and two exam attempts. An exam-only option exists but its price was not shown. 10% off with a Pro subscription; student discount exists.",
+   "priceNote": "Bundle of training, labs and two exam attempts, with 4 months of access. The vendor says the exam can be taken on its own, but shows no price for that. 10% off with a Pro subscription; student discount exists.",
    "priceVerified": true,
    "tier": null,
    "tierNote": ""
@@ -446,8 +449,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 550,
-   "priceNote": "Exam voucher only. Check on Hack The Box whether the Academy path must be finished first; that needs a subscription.",
+   "priceNote": "Hack The Box's page says 'Get certified for $550' and that one exam voucher is needed. $550 is also the price of the Silver Annual subscription, which includes vouchers, so this may be the plan price rather than a voucher on its own; check at checkout. Check also whether the Academy path must be finished first.",
    "priceVerified": true,
+   "deal": "10% off Silver and Gold annual Academy subscriptions is advertised on the vendor's page; no end date given.",
    "tier": null,
    "tierNote": ""
   },
@@ -461,8 +465,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 550,
-   "priceNote": "Exam voucher only. Check on Hack The Box whether the Academy path must be finished first; that needs a subscription.",
+   "priceNote": "Hack The Box's page says 'Get certified for $550' and that one exam voucher is needed. $550 is also the price of the Silver Annual subscription, which includes vouchers, so this may be the plan price rather than a voucher on its own; check at checkout. Check also whether the Academy path must be finished first.",
    "priceVerified": true,
+   "deal": "10% off Silver and Gold annual Academy subscriptions is advertised on the vendor's page; no end date given.",
    "tier": "A",
    "tierNote": "SimeonOnSecurity: A (scored 7.8 in one place and 8.2 in another) (single source)."
   },
@@ -477,8 +482,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 550,
-   "priceNote": "Exam voucher only.",
+   "priceNote": "Hack The Box's page says 'Get certified for $550' and that one exam voucher is needed. $550 is also the price of the Silver Annual subscription, which includes vouchers, so this may be the plan price rather than a voucher on its own; check at checkout.",
    "priceVerified": true,
+   "deal": "10% off Silver and Gold annual Academy subscriptions is advertised on the vendor's page; no end date given.",
    "tier": null,
    "tierNote": ""
   },
@@ -492,8 +498,9 @@
    ],
    "level": "advanced",
    "priceUSD": 1400,
-   "priceNote": "Exam voucher only.",
+   "priceNote": "Hack The Box's page says 'Get certified for $1,400' and that one exam voucher is needed. $1,400 is also the price of the Gold Annual subscription, which includes vouchers, so this may be the plan price rather than a voucher on its own; check at checkout.",
    "priceVerified": true,
+   "deal": "10% off Silver and Gold annual Academy subscriptions is advertised on the vendor's page; no end date given.",
    "tier": null,
    "tierNote": ""
   },
@@ -567,9 +574,9 @@
     "red"
    ],
    "level": "entry",
-   "priceUSD": 249,
-   "priceNote": "INE's pages hide prices until checkout. $249 is the figure in StationX (Dec 2026), SimeonOnSecurity and others. INE's page says an INE subscription is also needed. Voucher includes one free retake. Frequent sales.",
-   "priceVerified": false,
+   "priceUSD": 250,
+   "priceNote": "Voucher on its own, as shown on INE's checkout page; an INE subscription appears to be needed as well. Includes one free retake within 14 days; the voucher expires after 180 days. A bundle with 3 months of Fundamentals training is $299, and the $349/yr Fundamentals plan includes a free eJPT voucher. Frequent sales; the December sale ended on 15 December.",
+   "priceVerified": true,
    "tier": "B",
    "tierNote": "SimeonOnSecurity: B (6.8) (single source)."
   },
@@ -582,9 +589,9 @@
     "red"
    ],
    "level": "intermediate",
-   "priceUSD": null,
-   "priceNote": "The voucher is sold only with an INE Premium subscription, so the real cost is voucher plus subscription. No reliable current figure found.",
-   "priceVerified": false,
+   "priceUSD": 450,
+   "priceNote": "Voucher price on INE's checkout page. It can only be bought with an INE Premium subscription ($799/yr, which includes one free certification voucher a year), so the real cost is higher. A bundle with 3 months of Premium is $599.",
+   "priceVerified": true,
    "tier": "C",
    "tierNote": "SimeonOnSecurity: C (4.5) for 'advanced INE certs' as a group (single source)."
   },
@@ -598,9 +605,9 @@
     "red"
    ],
    "level": "intermediate",
-   "priceUSD": null,
-   "priceNote": "The voucher is sold only with an INE Premium subscription, so the real cost is voucher plus subscription. No reliable current figure found.",
-   "priceVerified": false,
+   "priceUSD": 450,
+   "priceNote": "Voucher price on INE's checkout page. It can only be bought with an INE Premium subscription ($799/yr, which includes one free certification voucher a year), so the real cost is higher. A bundle with 3 months of Premium is $599.",
+   "priceVerified": true,
    "tier": "C",
    "tierNote": "SimeonOnSecurity: C for 'advanced INE certs' as a group (single source)."
   },
@@ -614,8 +621,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 1749,
-   "priceNote": "Course + Cert Bundle: 90 days of labs and one attempt. Standalone exam is $1,699. Learn One is $2,199/yr with two attempts. OSCP+ expires after 3 years; plain OSCP does not.",
+   "priceNote": "Course + Cert Bundle: 90 days of labs and one attempt. Standalone exam is $1,699. Learn One is $2,749/yr with two attempts. OSCP+ expires after 3 years; plain OSCP does not.",
    "priceVerified": true,
+   "deal": "20% off Learn One ($2,199 instead of $2,749 a year) on OffSec's site until 4 January 2027.",
    "tier": "A",
    "tierNote": "Symoné B. Tech: S; Mad Hat: A; SimeonOnSecurity: A (7.1). Summary A (two of three; SimeonOnSecurity marks it down on cost)."
   },
@@ -630,8 +638,9 @@
    ],
    "level": "advanced",
    "priceUSD": 1749,
-   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt. The Learn One yearly plan is $2,749.",
    "priceVerified": true,
+   "deal": "20% off Learn One ($2,199 instead of $2,749 a year) on OffSec's site until 4 January 2027.",
    "tier": null,
    "tierNote": ""
   },
@@ -645,8 +654,9 @@
    ],
    "level": "advanced",
    "priceUSD": 1749,
-   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt. The Learn One yearly plan is $2,749.",
    "priceVerified": true,
+   "deal": "20% off Learn One ($2,199 instead of $2,749 a year) on OffSec's site until 4 January 2027.",
    "tier": null,
    "tierNote": ""
   },
@@ -660,8 +670,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 1749,
-   "priceNote": "Course and exam bundle: 90 days of labs and one attempt.",
+   "priceNote": "Course and exam bundle: 90 days of labs and one attempt. The Learn One yearly plan is $2,749.",
    "priceVerified": true,
+   "deal": "20% off Learn One ($2,199 instead of $2,749 a year) on OffSec's site until 4 January 2027.",
    "tier": null,
    "tierNote": ""
   },
@@ -674,9 +685,10 @@
     "red"
    ],
    "level": "intermediate",
-   "priceUSD": 530,
-   "priceNote": "£399 with the exam included, about $530, taken from third-party write-ups. Unlimited free exam attempts.",
-   "priceVerified": false,
+   "priceUSD": 510,
+   "priceNote": "£399 with the exam included, about $510. Unlimited free exam attempts. The vendor adjusts prices by country (purchasing power parity), so the figure can differ.",
+   "priceVerified": true,
+   "deal": "Red Team Ops and Red Team Ops II as a bundle for £765 instead of £848 (about $980), per the vendor's page; no end date given.",
    "tier": "A",
    "tierNote": "SimeonOnSecurity: A (8.2) (single source)."
   },
@@ -720,8 +732,8 @@
    ],
    "level": "intermediate",
    "priceUSD": 99,
-   "priceNote": "$99 is from StationX (Aug and Dec 2026). The vendor confirms an active Burp Suite Professional subscription is required; StationX puts that at $499/yr, so first-time cost is about $598. Training is free.",
-   "priceVerified": false,
+   "priceNote": "One exam attempt; a retake means buying another. The exam needs Burp Suite Professional, which is $499; PortSwigger's FAQ says a free trial of it has everything the exam needs. Training is free.",
+   "priceVerified": true,
    "tier": "A",
    "tierNote": "SimeonOnSecurity: A, though it scores it 9.2, which is S by SimeonOnSecurity's own scale (single source)."
   },
@@ -750,8 +762,8 @@
    ],
    "level": "intermediate",
    "priceUSD": 1199,
-   "priceNote": "$1,199 for a Pearson VUE voucher or $950 at an EC-Council exam centre, plus a $100 application fee without official training. Figures from 2024-2025 sources.",
-   "priceVerified": false,
+   "priceNote": "$1,199 for a Pearson VUE voucher or $950 for the online proctored exam through EC-Council, plus a $100 application fee without official training. Figures from EC-Council's certification site; the page carries no date.",
+   "priceVerified": true,
    "tier": "C",
    "tierNote": "Mad Hat: C; SimeonOnSecurity: C (4.8); Symoné B. Tech: F. Summary C."
   },
@@ -781,7 +793,7 @@
    ],
    "level": "advanced",
    "priceUSD": 749,
-   "priceNote": "Exam only. $135/yr maintenance fee. Five years of experience needed for full certification.",
+   "priceNote": "Exam only. $135/yr maintenance fee. Five years of experience needed for full certification. The exam moves to a new outline on 15 April 2027.",
    "priceVerified": true,
    "tier": "S",
    "tierNote": "Mad Hat: S; Symoné B. Tech: S; SimeonOnSecurity: A (8.5, which is S by SimeonOnSecurity's own stated threshold). Summary S."
@@ -919,7 +931,7 @@
    ],
    "level": "intermediate",
    "priceUSD": null,
-   "priceNote": "PECB publishes no price; exam and certification fees are bundled into the training, sold via resellers. Reseller eLearning-plus-exam listings were about $1,144 to $1,160 (Global Knowledge, regional, undated). Free retake within 12 months.",
+   "priceNote": "PECB publishes no price; exam and certification fees are included in the training, sold via resellers. Global Knowledge listed the eLearning course with exam at $562 excluding VAT on 21 Dec 2026 (regional site, possibly a year-end price); earlier listings were about $1,080 to $1,160. Free retake within 12 months.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -934,7 +946,7 @@
    ],
    "level": "intermediate",
    "priceUSD": null,
-   "priceNote": "Same model as Lead Implementer. One reseller eLearning-plus-exam listing was $1,078 (Global Knowledge, undated).",
+   "priceNote": "Same model as Lead Implementer. Global Knowledge listed the eLearning course with exam at $562 excluding VAT on 21 Dec 2026 (regional site, possibly a year-end price); earlier listings were about $1,080 to $1,160.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -953,8 +965,9 @@
    ],
    "level": "intermediate",
    "priceUSD": 699,
-   "priceNote": "List price for most; some are $595 and beginner ones $450. Training and assessment are one purchase.",
+   "priceNote": "List price for most. Some are shown at $595 and beginner ones at $450, as reductions from $699. Training and assessment are one purchase.",
    "priceVerified": true,
+   "deal": "20% off all certifications with code SECURE26 on the vendor's page; no end date given.",
    "tier": null,
    "tierNote": ""
   },
@@ -968,8 +981,8 @@
    ],
    "level": "entry",
    "priceUSD": 0,
-   "priceNote": "Reported free at checkout through the Enroll link's coupon, though listed at $50 (StationX, Aug 2026). Completion certificate, valid one year.",
-   "priceVerified": false,
+   "priceNote": "Listed at $50, but the Enroll button on the course page applies a coupon that brings the total to $0 at checkout. Completion certificate, valid one year.",
+   "priceVerified": true,
    "tier": null,
    "tierNote": ""
   },
@@ -1016,7 +1029,7 @@
    ],
    "level": "entry",
    "priceUSD": null,
-   "priceNote": "The PEN-103 course is free. The exam is a separate purchase and OffSec shows no price; one third-party source says $150.",
+   "priceNote": "The PEN-103 course is free. OffSec shows no price for the exam on its own; one attempt is included in the Learn Fundamentals plan at $799/yr. A third-party source from July 2025 put the exam alone at $150.",
    "priceVerified": false,
    "tier": null,
    "tierNote": ""
@@ -1031,9 +1044,10 @@
     "red"
    ],
    "level": "entry",
-   "priceUSD": 133,
-   "priceNote": "List price is £100, about $133. The vendor's page advertised a 75%-off code, which makes it about $33.",
+   "priceUSD": 128,
+   "priceNote": "List price is £100, about $128.",
    "priceVerified": true,
+   "deal": "75% off with code 75-OFF on the vendor's page, which makes it £25 (about $32); no end date given.",
    "tier": null,
    "tierNote": ""
   },
@@ -1048,8 +1062,8 @@
    ],
    "level": "entry",
    "priceUSD": 0,
-   "priceNote": "Free courses with badges and CPE credits per StationX (29 Aug 2026). Not checked on the vendor site. Badges, not proctored exams.",
-   "priceVerified": false,
+   "priceNote": "Free courses with badges and CPE credits; the vendor describes the academy as free and a public service. Badges, not proctored exams.",
+   "priceVerified": true,
    "tier": null,
    "tierNote": ""
   },
@@ -1063,8 +1077,8 @@
    ],
    "level": "entry",
    "priceUSD": 0,
-   "priceNote": "Free Credly badge with 80% on the final assessment per StationX (29 Aug 2026). Not checked on the vendor site.",
-   "priceVerified": false,
+   "priceNote": "Free Credly badge with 80% on the final assessment. IBM SkillsBuild describes its learning as 100% free.",
+   "priceVerified": true,
    "tier": null,
    "tierNote": ""
   }
