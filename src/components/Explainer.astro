@@ -1,0 +1,102 @@
+---
+// A stepped diagram: the visitor moves through it with Next and Back.
+//
+// How to reuse it for another topic:
+//   <Explainer label="…" steps={[{ title, body }]}> <svg>…</svg> </Explainer>
+// Inside the SVG, an element with data-steps="2,3" is visible only on those steps.
+// A <g class="pkt" data-path="some-path-id"> travels along that path when its step opens.
+// The step text must make sense without the picture: the picture is hidden from screen readers.
+interface Step { title: string; body: string }
+const { steps, label } = Astro.props as { steps: Step[]; label: string };
+---
+<section class="explainer" aria-label={label} data-count={steps.length}>
+  <div class="ex-stage" aria-hidden="true">
+    <slot />
+  </div>
+
+  <div class="ex-bar">
+    <button type="button" class="btn btn-quiet ex-back" disabled>← Back</button>
+    <p class="ex-count"><span class="ex-now">1</span> / {steps.length}</p>
+    <button type="button" class="btn btn-quiet ex-replay" title="Play this step again">↻ Replay</button>
+    <button type="button" class="btn ex-next">Next →</button>
+  </div>
+
+  <ol class="ex-steps" aria-live="polite">
+    {steps.map((step, i) => (
+      <li data-step={i + 1}>
+        <h2><span class="step-n">{i + 1}</span>{step.title}</h2>
+        <p set:html={step.body} />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('.explainer').forEach((root) => {
+    const count = Number(root.dataset.count);
+    const back = root.querySelector<HTMLButtonElement>('.ex-back')!;
+    const next = root.querySelector<HTMLButtonElement>('.ex-next')!;
+    const replay = root.querySelector<HTMLButtonElement>('.ex-replay')!;
+    const now = root.querySelector<HTMLElement>('.ex-now')!;
+    const texts = [...root.querySelectorAll<HTMLElement>('.ex-steps > li')];
+    const parts = [...root.querySelectorAll<SVGElement>('[data-steps]')];
+    let step = 1;
+    let frame = 0;
+
+    // Moves every visible packet along its path, once.
+    function play() {
+      cancelAnimationFrame(frame);
+      const moving = parts
+        .filter((el) => el.classList.contains('pkt') && !el.classList.contains('off'))
+        .map((el) => {
+          const path = root.querySelector<SVGPathElement>('#' + el.dataset.path);
+          return path ? { el, path, length: path.getTotalLength() } : null;
+        })
+        .filter((m) => m !== null);
+      const place = (t: number) => {
+        for (const m of moving) {
+          const p = m.path.getPointAtLength(m.length * t);
+          m.el.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+        }
+      };
+      if (still.matches) return place(1);
+      const duration = 2400;
+      let start = 0;
+      const tick = (time: number) => {
+        start ||= time;
+        const t = Math.min((time - start) / duration, 1);
+        place(t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      place(0);
+      frame = requestAnimationFrame(tick);
+    }
+
+    function show(n: number) {
+      step = Math.max(1, Math.min(count, n));
+      for (const el of parts) {
+        const on = el.dataset.steps!.split(',').includes(String(step));
+        el.classList.toggle('off', !on);
+      }
+      texts.forEach((li, i) => (li.hidden = i + 1 !== step));
+      now.textContent = String(step);
+      back.disabled = step === 1;
+      next.disabled = step === count;
+      replay.hidden = still.matches || !parts.some((el) => el.classList.contains('pkt') && !el.classList.contains('off'));
+      play();
+    }
+
+    back.addEventListener('click', () => show(step - 1));
+    next.addEventListener('click', () => show(step + 1));
+    replay.addEventListener('click', play);
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') show(step + 1);
+      if (event.key === 'ArrowLeft') show(step - 1);
+    });
+
+    root.classList.add('ready');
+    show(1);
+  });
+</script>
