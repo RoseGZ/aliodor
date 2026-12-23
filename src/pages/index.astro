@@ -15,17 +15,14 @@ const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', 
 ---
 <Base home>
   <section class="hero" slot="hero">
-    <p class="eyebrow swap">
-      <span class="only-day">By day · blue team</span>
-      <span class="only-night">By night · red team</span>
-    </p>
-    <h1 class="swap">
-      <span class="only-day">Calm help for bad days.</span>
-      <span class="only-night">How the break&#8209;in actually works.</span>
-    </h1>
+    <p class="hero-kicker">Aliodor <span>/</span> security portfolio</p>
+    <h1>Security, <em>in practice.</em></h1>
     <p class="lede">
-      Security seen from both sides. In daylight: getting your account back, and foundations for people starting
-      from zero. After dark: lab machines taken apart, step by step.
+      Help for when something goes wrong, a certification roadmap, and my notes from lab machines.
+    </p>
+    <p class="hero-actions">
+      <a class="btn" href={url('/about/')}>About me</a>
+      <a class="btn btn-quiet" href={url('/work/')}>My work</a>
     </p>
   </section>
 

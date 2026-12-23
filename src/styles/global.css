@@ -136,8 +136,12 @@ nav a[aria-current='page'] { box-shadow: 0 2px 0 var(--accent); }
 
 /* ---------- Home ---------- */
 .hero { max-width: 42rem; }
-.hero h1 { margin: 0 0 1rem; }
-.hero .lede { font-size: 1.2rem; color: var(--muted); max-width: 38rem; }
+.hero h1 { margin: 0 0 1.1rem; font-family: var(--sans); font-weight: 650; font-size: clamp(2rem, 4.4vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.1; }
+.hero h1 em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; color: #a9c7d6; }
+.hero-kicker { font: 0.8rem/1 var(--mono); color: var(--muted); margin: 0 0 1.4rem; } .hero-kicker span { color: #a9c7d6; margin: 0 0.3em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.6rem 0 0; }
+.hero-actions .btn { --accent: #a9c7d6; }
+.hero .lede { font-size: 1.08rem; color: var(--muted); max-width: 34rem; margin: 0; }
 .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.9rem; }
 .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-bottom: 4rem; }
 .side-card { border: 1px solid var(--line); border-radius: 0.9rem; padding: 1.5rem; background: var(--surface); }

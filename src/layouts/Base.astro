@@ -4,7 +4,7 @@ import { site, sections, sectionKeys, url } from '../site';
 import '../styles/global.css';
 
 const { title, description = site.description, side = null, current = '', home = false } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security by day and by night`;
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security portfolio`;
 ---
 <!doctype html>
 <html lang="en" data-accent={side ?? 'neutral'} data-side="night">
