@@ -7,7 +7,10 @@
 // A <g class="pkt" data-path="some-path-id"> travels along that path when its step opens.
 // The step text must make sense without the picture: the picture is hidden from screen readers.
 interface Step { title: string; body: string }
-const { steps, label } = Astro.props as { steps: Step[]; label: string };
+const { steps, label, lang = 'en' } = Astro.props as { steps: Step[]; label: string; lang?: string };
+const B = lang === 'el'
+  ? { back: '← Πίσω', next: 'Επόμενο →', replay: '↻ Ξανά', replayTitle: 'Παίξτε ξανά αυτό το βήμα' }
+  : { back: '← Back', next: 'Next →', replay: '↻ Replay', replayTitle: 'Play this step again' };
 ---
 <section class="explainer" aria-label={label} data-count={steps.length}>
   <div class="ex-stage" aria-hidden="true">
@@ -15,10 +18,10 @@ const { steps, label } = Astro.props as { steps: Step[]; label: string };
   </div>
 
   <div class="ex-bar">
-    <button type="button" class="btn btn-quiet ex-back" disabled>← Back</button>
+    <button type="button" class="btn btn-quiet ex-back" disabled>{B.back}</button>
     <p class="ex-count"><span class="ex-now">1</span> / {steps.length}</p>
-    <button type="button" class="btn btn-quiet ex-replay" title="Play this step again">↻ Replay</button>
-    <button type="button" class="btn ex-next">Next →</button>
+    <button type="button" class="btn btn-quiet ex-replay" title={B.replayTitle}>{B.replay}</button>
+    <button type="button" class="btn ex-next">{B.next}</button>
   </div>
 
   <ol class="ex-steps" aria-live="polite">

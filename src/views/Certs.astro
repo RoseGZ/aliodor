@@ -1,0 +1,202 @@
+---
+// Certification roadmap: every cert once, filtered in the browser by track and by price.
+// The data lives in src/data/certs.json so prices can be rechecked without touching this page.
+// Greek notes are in src/data/certs.el.json, keyed by the English note; a note with no Greek shows in English.
+import Base from '../layouts/Base.astro';
+import data from '../data/certs.json';
+import greekNotes from '../data/certs.el.json';
+import { dateText, type Lang } from '../i18n';
+
+const { lang = 'en' as Lang } = Astro.props;
+const note = (text: string) => (lang === 'el' ? (greekNotes as Record<string, string>)[text] ?? text : text);
+
+const T = {
+  en: {
+    title: 'Certification roadmap',
+    description: 'Security certifications by career track and by price, from free to expensive, ranked using public tier lists.',
+    eyebrow: 'Roadmap',
+    h1: 'Certifications, by track and by price.',
+    intro: 'Choose where you want to go and what you can spend. Ranks come from public tier lists, not from me.',
+    methodTitle: 'How the ranking was made',
+    methodA: 'For every certification I looked up where it sits on four public tier lists: ',
+    methodB: '. Those lists judge value for getting hired against cost. Where they agree, that is the tier. Where they disagree, the card shows the middle and says what each list said.',
+    legend: { S: 'Best value, widely asked for', A: 'Strong', B: 'Solid, or good but expensive', C: 'Limited recognition', D: 'Rated poorly (includes F)' },
+    unranked: 'Not ranked',
+    unrankedText: 'None of the four lists mention it. Common for free badges and new certificates; it does not mean bad.',
+    tracks: [['all', 'All tracks'], ['foundation', 'Foundations'], ['soc', 'SOC analyst · blue team'], ['red', 'Pentest · red team'], ['cloud', 'Cloud security'], ['dfir', 'Forensics · incident response'], ['appsec', 'Web · app security'], ['grc', 'GRC · management']],
+    trackName: { foundation: 'Foundations', soc: 'Blue team', red: 'Red team', cloud: 'Cloud', dfir: 'DFIR', appsec: 'AppSec', grc: 'GRC' } as Record<string, string>,
+    prices: [['any', 'Any price'], ['0', 'Free'], ['50', 'Under $50'], ['100', 'Under $100'], ['250', 'Under $250'], ['500', 'Under $500']],
+    stages: [
+      ['entry', 'Start', 'No experience needed. These cover much of the same ground, so one general certificate plus one for your track is enough; you do not need them all.'],
+      ['intermediate', 'Build', 'Once you have the basics, or a first job.'],
+      ['advanced', 'Specialise', 'Hard, expensive, or both. Worth it once you know your direction.'],
+    ],
+    aria: { track: 'Track', price: 'Price', offers: 'Offers' },
+    onOffer: 'On offer',
+    priceVaries: 'Price varies', free: 'Free',
+    tierTitle: (tier: string) => `Tier ${tier} on public tier lists`,
+    unrankedTitle: 'None of the four tier lists mention it',
+    unverified: "Not confirmed on the vendor's page",
+    offer: 'Offer',
+    reddit: 'What people say on Reddit ↗',
+    none: 'Nothing matches these filters. Try a higher price or another track.',
+    one: 'certification', many: 'certifications',
+    readTitle: 'How to read this',
+    read: [
+      '<strong>Tier</strong> (S to D) is a summary of the public tier lists below. They are opinions about value for getting hired, and they disagree with each other; the note on a card says where. "Not ranked" means none of them mentions it.',
+      "<strong>Price</strong> is the list price in US dollars for one exam attempt, checked on {checked}. An asterisk means I could not confirm it on the vendor's own page. Vouchers, student rates and regional pricing can be much lower, so check before you pay.",
+      "<strong>Offer</strong> is a discount or free programme that was being advertised on the date above. The price shown stays the normal list price, and offers end, so confirm on the vendor's page.",
+      '<strong>No certificate replaces practice.</strong> One cert per stage plus labs beats collecting five.',
+    ],
+    sourcesTitle: 'Tier list sources',
+  },
+  el: {
+    title: 'Οδικός χάρτης πιστοποιήσεων',
+    description: 'Πιστοποιήσεις ασφάλειας ανά επαγγελματική κατεύθυνση και τιμή, από δωρεάν έως ακριβές, με κατάταξη βάσει δημόσιων tier lists.',
+    eyebrow: 'Οδικός χάρτης',
+    h1: 'Πιστοποιήσεις, ανά κατεύθυνση και τιμή.',
+    intro: 'Επιλέξτε πού θέλετε να φτάσετε και τι μπορείτε να ξοδέψετε. Οι κατατάξεις προέρχονται από δημόσιες tier lists, όχι από εμένα.',
+    methodTitle: 'Πώς έγινε η κατάταξη',
+    methodA: 'Για κάθε πιστοποίηση έψαξα τη θέση της σε τέσσερις δημόσιες tier lists: ',
+    methodB: '. Οι λίστες αυτές κρίνουν την αξία για την εύρεση εργασίας σε σχέση με το κόστος. Όπου συμφωνούν, αυτή είναι η βαθμίδα. Όπου διαφωνούν, η κάρτα δείχνει τη μέση και αναφέρει τι είπε κάθε λίστα.',
+    legend: { S: 'Κορυφαία αξία, ζητείται ευρέως', A: 'Ισχυρή', B: 'Αξιόπιστη, ή καλή αλλά ακριβή', C: 'Περιορισμένη αναγνώριση', D: 'Χαμηλή αξιολόγηση (περιλαμβάνει το F)' },
+    unranked: 'Χωρίς κατάταξη',
+    unrankedText: 'Καμία από τις τέσσερις λίστες δεν την αναφέρει. Συνηθισμένο για δωρεάν badges και νέες πιστοποιήσεις· δεν σημαίνει ότι είναι κακή.',
+    tracks: [['all', 'Όλες οι κατευθύνσεις'], ['foundation', 'Βασικά'], ['soc', 'SOC analyst · blue team'], ['red', 'Pentest · red team'], ['cloud', 'Ασφάλεια cloud'], ['dfir', 'Forensics · απόκριση σε περιστατικά'], ['appsec', 'Ασφάλεια web · εφαρμογών'], ['grc', 'GRC · διοίκηση']],
+    trackName: { foundation: 'Βασικά', soc: 'Blue team', red: 'Red team', cloud: 'Cloud', dfir: 'DFIR', appsec: 'AppSec', grc: 'GRC' } as Record<string, string>,
+    prices: [['any', 'Κάθε τιμή'], ['0', 'Δωρεάν'], ['50', 'Κάτω από $50'], ['100', 'Κάτω από $100'], ['250', 'Κάτω από $250'], ['500', 'Κάτω από $500']],
+    stages: [
+      ['entry', 'Αρχή', 'Δεν χρειάζεται εμπειρία. Καλύπτουν σε μεγάλο βαθμό την ίδια ύλη, οπότε αρκεί μία γενική πιστοποίηση και μία για την κατεύθυνσή σας· δεν τις χρειάζεστε όλες.'],
+      ['intermediate', 'Εξέλιξη', 'Όταν έχετε τα βασικά ή μια πρώτη δουλειά.'],
+      ['advanced', 'Εξειδίκευση', 'Δύσκολες, ακριβές ή και τα δύο. Αξίζουν όταν ξέρετε την κατεύθυνσή σας.'],
+    ],
+    aria: { track: 'Κατεύθυνση', price: 'Τιμή', offers: 'Προσφορές' },
+    onOffer: 'Σε προσφορά',
+    priceVaries: 'Η τιμή ποικίλλει', free: 'Δωρεάν',
+    tierTitle: (tier: string) => `Βαθμίδα ${tier} στις δημόσιες tier lists`,
+    unrankedTitle: 'Καμία από τις τέσσερις tier lists δεν την αναφέρει',
+    unverified: 'Δεν επιβεβαιώθηκε στη σελίδα της εταιρείας',
+    offer: 'Προσφορά',
+    reddit: 'Τι λένε στο Reddit ↗',
+    none: 'Τίποτα δεν ταιριάζει με αυτά τα φίλτρα. Δοκιμάστε υψηλότερη τιμή ή άλλη κατεύθυνση.',
+    one: 'πιστοποίηση', many: 'πιστοποιήσεις',
+    readTitle: 'Πώς να το διαβάσετε',
+    read: [
+      '<strong>Η βαθμίδα</strong> (S έως D) είναι σύνοψη των δημόσιων tier lists παρακάτω. Είναι απόψεις για την αξία στην εύρεση εργασίας και διαφωνούν μεταξύ τους· η σημείωση στην κάρτα λέει πού. «Χωρίς κατάταξη» σημαίνει ότι καμία δεν την αναφέρει.',
+      '<strong>Η τιμή</strong> είναι η τιμή καταλόγου σε δολάρια ΗΠΑ για μία προσπάθεια εξέτασης, όπως ελέγχθηκε στις {checked}. Ο αστερίσκος σημαίνει ότι δεν μπόρεσα να την επιβεβαιώσω στη σελίδα της ίδιας της εταιρείας. Τα vouchers, οι φοιτητικές τιμές και οι τιμές ανά περιοχή μπορεί να είναι πολύ χαμηλότερες, οπότε ελέγξτε πριν πληρώσετε.',
+      '<strong>Η προσφορά</strong> είναι έκπτωση ή δωρεάν πρόγραμμα που διαφημιζόταν την παραπάνω ημερομηνία. Η τιμή που φαίνεται παραμένει η κανονική τιμή καταλόγου, και οι προσφορές λήγουν, οπότε επιβεβαιώστε στη σελίδα της εταιρείας.',
+      '<strong>Καμία πιστοποίηση δεν αντικαθιστά την εξάσκηση.</strong> Μία πιστοποίηση ανά στάδιο μαζί με labs αξίζει περισσότερο από πέντε μαζεμένες.',
+    ],
+    sourcesTitle: 'Πηγές των tier lists',
+  },
+}[lang as Lang];
+
+const tierRank: Record<string, number> = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+const sorted = [...(data.certs as any[])].sort(
+  (a, b) => (tierRank[a.tier] ?? 5) - (tierRank[b.tier] ?? 5) || (a.priceUSD ?? 1e9) - (b.priceUSD ?? 1e9)
+);
+const money = (n: number | null) => (n === null ? T.priceVaries : n === 0 ? T.free : '$' + n.toLocaleString('en-US'));
+const checked = dateText(data.checked ?? '', lang);
+---
+<Base title={T.title} description={T.description} current="certs" lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.h1}</h1>
+    <p>{T.intro}</p>
+  </header>
+
+  <section class="method">
+    <h2>{T.methodTitle}</h2>
+    <p>
+      {T.methodA}{(data.sources as any[]).slice(0, 4).map((s, i) => <>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name.split(':')[0]}</a></>)}{T.methodB}
+    </p>
+    <ul class="legend">
+      {Object.entries(T.legend).map(([tier, text]) => <li><span class={`tier tier-${tier}`}>{tier}</span> {text}</li>)}
+      <li><span class="unranked">{T.unranked}</span> {T.unrankedText}</li>
+    </ul>
+  </section>
+
+  <div class="cert-filters" id="filters">
+    <div class="chips" role="group" aria-label={T.aria.track}>
+      {T.tracks.map(([v, l], i) => <button type="button" class="chip" data-track={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    <div class="chips" role="group" aria-label={T.aria.price}>
+      {T.prices.map(([v, l], i) => <button type="button" class="chip chip-price" data-price={v} aria-pressed={i === 0 ? 'true' : 'false'}>{l}</button>)}
+    </div>
+    {(data.certs as any[]).some((c) => c.deal) && (
+      <div class="chips" role="group" aria-label={T.aria.offers}>
+        <button type="button" class="chip chip-price" data-deal="1" aria-pressed="false">{T.onOffer}</button>
+      </div>
+    )}
+    <p class="cert-count" id="count" aria-live="polite" data-one={T.one} data-many={T.many}></p>
+  </div>
+
+  {T.stages.map(([level, title, blurb], i) => (
+    <section class="stage" data-stage={level}>
+      <div class="stage-head"><span class="flow-n">{i + 1}</span><h2>{title}</h2><p>{blurb}</p></div>
+      <ul class="certs">
+        {sorted.filter((c) => c.level === level).map((c) => (
+          <li class="cert" data-tracks={c.tracks.join(' ')} data-price={c.priceUSD ?? ''} data-deal={c.deal ? '1' : undefined}>
+            <div class="cert-top">
+              {c.tier
+                ? <span class={`tier tier-${c.tier}`} title={T.tierTitle(c.tier)}>{c.tier}</span>
+                : <span class="unranked" title={T.unrankedTitle}>{T.unranked}</span>}
+              <span class={`cert-price${c.priceUSD === 0 ? ' is-free' : ''}`}>{money(c.priceUSD)}{c.priceUSD !== null && !c.priceVerified && <abbr title={T.unverified}>*</abbr>}</span>
+            </div>
+            <h3><a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a></h3>
+            <p class="cert-vendor">{c.vendor}</p>
+            {c.deal && <p class="cert-deal"><strong>{T.offer}</strong> {note(c.deal)}</p>}
+            {c.priceNote && <p class="cert-note">{note(c.priceNote)}</p>}
+            {c.tierNote && <p class="cert-note cert-tiernote">{note(c.tierNote)}</p>}
+            <p class="cert-tracks">{c.tracks.map((t: string) => <span class="pill">{T.trackName[t] ?? t}</span>)}</p>
+            <p class="cert-reviews"><a href={`https://www.reddit.com/search/?q=${encodeURIComponent(c.name.replace(/,? ?retired/, '') + ' review')}`} target="_blank" rel="noopener noreferrer">{T.reddit}</a></p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="empty" id="none" hidden>{T.none}</p>
+
+  <section class="cert-about prose">
+    <h2>{T.readTitle}</h2>
+    <ul>{T.read.map((line) => <li set:html={line.replace('{checked}', checked)} />)}</ul>
+    {data.sources.length > 0 && <>
+      <h2>{T.sourcesTitle}</h2>
+      <ul>{(data.sources as any[]).map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>{s.note && <> — {note(s.note)}</>}</li>)}</ul>
+    </>}
+  </section>
+</Base>
+
+<script>
+  const state = { track: 'all', price: 'any', deal: false };
+  const certs = [...document.querySelectorAll<HTMLElement>('.cert')];
+  const apply = () => {
+    let shown = 0;
+    certs.forEach((c) => {
+      const okTrack = state.track === 'all' || c.dataset.tracks!.split(' ').includes(state.track);
+      const p = c.dataset.price === '' ? null : Number(c.dataset.price);
+      const okPrice = state.price === 'any' || (p !== null && (state.price === '0' ? p === 0 : p < Number(state.price)));
+      c.hidden = !(okTrack && okPrice && (!state.deal || c.dataset.deal === '1'));
+      if (!c.hidden) shown++;
+    });
+    document.querySelectorAll<HTMLElement>('.stage').forEach((s) => { s.hidden = !s.querySelector('.cert:not([hidden])'); });
+    const count = document.querySelector<HTMLElement>('#count')!;
+    count.textContent = `${shown} ${shown === 1 ? count.dataset.one : count.dataset.many}`;
+    document.querySelector<HTMLElement>('#none')!.hidden = shown > 0;
+  };
+  document.querySelector('#filters')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+    if (!b) return;
+    if (b.dataset.deal !== undefined) {
+      state.deal = !state.deal;
+      b.setAttribute('aria-pressed', String(state.deal));
+      apply();
+      return;
+    }
+    const key = b.dataset.track !== undefined ? 'track' : 'price';
+    state[key] = b.dataset[key]!;
+    b.parentElement!.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  });
+  apply();
+</script>

@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { type SectionKey } from '../site';
+import { ui, link, formatDate, type Lang } from '../i18n';
+import { sideOf } from '../entries';
+
+const { lang = 'en' as Lang, section, entry } = Astro.props as { lang: Lang; section: SectionKey; entry: any };
+const T = ui[lang];
+const side = sideOf(section, entry);
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.description} side={side} current={section} lang={lang}>
+  <article>
+    <header class="article-head">
+      <a class="back" href={link(lang, `/${section}/`)}>← {T.sections[section].title}</a>
+      <h1>{entry.data.title}</h1>
+      <p class="standfirst">{entry.data.description}</p>
+      <p class="article-meta">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time>
+        {entry.data.level && <span class="pill">{T.level[entry.data.level as 'beginner']}</span>}
+        {side && <span class={`pill side-${side}`}>{T.side[side]}</span>}
+        {entry.data.tags.map((tag: string) => <span>#{tag}</span>)}
+      </p>
+    </header>
+    {section === 'labs' && <p class="notice">{T.labsNotice}</p>}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

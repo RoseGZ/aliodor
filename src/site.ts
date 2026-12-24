@@ -1,7 +1,7 @@
 // One place for the site's name, sections and link helper.
 export const site = {
   name: 'Aliodor',
-  description: 'Security from both sides: calm guides for defenders by day, lab write-ups by night.',
+  description: 'A security portfolio: help for when something goes wrong, a certification roadmap, and notes from lab machines.',
 };
 
 export type Side = 'day' | 'night';
@@ -42,5 +42,4 @@ export const sectionKeys = Object.keys(sections) as SectionKey[];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path = '/') => base + path;
 
-export const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+export { formatDate } from './i18n';

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { sections, type SectionKey } from '../site';
+import { ui, link, type Lang } from '../i18n';
+import { entriesOf } from '../entries';
+
+const { lang = 'en' as Lang, section } = Astro.props as { lang: Lang; section: SectionKey };
+const T = ui[lang];
+const info = sections[section];
+const text = T.sections[section];
+const entries = await entriesOf(section, lang);
+---
+<Base title={text.title} description={text.blurb} side={info.side} current={section} lang={lang}>
+  <header class="page-head">
+    {info.side && <p class="eyebrow">{info.side === 'day' ? T.eyebrowDay : T.eyebrowNight}</p>}
+    <h1>{text.title}</h1>
+    <p>{text.blurb}</p>
+  </header>
+  {section === 'guides' && <p><a class="btn" href={link(lang, '/recover/')}>{T.lockedOut}</a></p>}
+  {section === 'learn' && <p class="btn-row"><a class="btn" href={link(lang, '/learn/man-in-the-middle/')}>{T.mitm}</a> <a class="btn btn-quiet" href={link(lang, '/learn/phish-or-real/')}>{T.phish}</a></p>}
+  <EntryList section={section} entries={entries} showSide={!info.side} lang={lang} />
+</Base>

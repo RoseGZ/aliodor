@@ -7,7 +7,7 @@ export async function GET(context) {
   const names = ['blog', 'guides', 'learn', 'labs'];
   const items = [];
   for (const name of names) {
-    for (const entry of await getCollection(name, (e) => !e.data.draft)) {
+    for (const entry of await getCollection(name, (e) => !e.data.draft && !e.id.startsWith('el/'))) {
       items.push({
         title: entry.data.title,
         description: entry.data.description,

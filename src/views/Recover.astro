@@ -1,0 +1,187 @@
+---
+// The lockout flow: three questions, then a checklist with the provider's own recovery links.
+// Everything runs in the browser; no answer leaves the page. The words are in src/text/recover.ts.
+import Base from '../layouts/Base.astro';
+import { link, type Lang } from '../i18n';
+import { recoverText } from '../text/recover';
+
+const { lang = 'en' as Lang } = Astro.props;
+const T = recoverText[lang as Lang];
+const guide = link(lang, '/guides/locked-out-of-your-account/');
+---
+<Base title={T.title} description={T.description} side="day" current="guides" lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.h1}</h1>
+    <p>{T.intro}</p>
+  </header>
+
+  <p class="notice">{T.notice}</p>
+
+  <form class="flow" id="flow">
+    {T.questions.map((q, i) => (
+      <fieldset class="flow-q" data-q={q.id} hidden={i > 0}>
+        <legend><span class="flow-n">{i + 1}</span>{q.legend}</legend>
+        <div class="flow-options">
+          {q.options.map(([value, label]) => (
+            <label class="flow-option"><input type="radio" name={q.id} value={value} /><span>{label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+  </form>
+
+  <section class="flow-result" id="result" aria-live="polite" hidden>
+    <h2 id="result-title"></h2>
+    <p class="flow-sub" id="result-sub"></p>
+    <ol class="checklist" id="result-steps"></ol>
+    <p class="flow-actions">
+      <button type="button" class="btn" id="print">{T.print}</button>
+      <button type="button" class="btn btn-quiet" id="restart">{T.restart}</button>
+    </p>
+    <p class="flow-more">{T.more[0]}<a href={guide}>{T.more[1]}</a>{T.more[2]}</p>
+  </section>
+  <noscript><p class="notice">{T.noscript[0]}<a href={guide}>{T.noscript[1]}</a>{T.noscript[2]}</p></noscript>
+</Base>
+
+<script>
+  import { recoverText } from '../text/recover';
+
+  const greek = document.documentElement.lang === 'el';
+  const S = recoverText[greek ? 'el' : 'en'];
+
+  type Step = { t: string; d: string; link?: [string, string] };
+  type Provider = { name: string; reset?: string; recovery?: string; hacked?: string; mfa?: string };
+
+  // Official pages only. Check these from time to time: providers move things.
+  // Apple's help pages have a Greek edition; the others follow the browser's language.
+  const apple = greek ? 'https://support.apple.com/el-gr/' : 'https://support.apple.com/en-us/';
+  const providers: Record<string, Provider> = {
+    google: {
+      name: 'Google',
+      reset: 'https://accounts.google.com/signin/recovery',
+      recovery: 'https://support.google.com/accounts/answer/7299973',
+      hacked: 'https://support.google.com/accounts/answer/6294825',
+      mfa: 'https://support.google.com/accounts/answer/185834',
+    },
+    apple: {
+      name: 'Apple',
+      reset: 'https://iforgot.apple.com/',
+      recovery: apple + '118574',
+      hacked: apple + '102560',
+      mfa: apple + '102656',
+    },
+    microsoft: {
+      name: 'Microsoft',
+      reset: 'https://account.live.com/password/reset',
+      recovery: 'https://account.live.com/acsr',
+      hacked: 'https://support.microsoft.com/account-billing/how-to-recover-a-hacked-or-compromised-microsoft-account-24ca907d-bcdf-a44b-4656-47f0cd89c245',
+      mfa: 'https://account.live.com/acsr',
+    },
+    facebook: { name: 'Facebook', reset: 'https://www.facebook.com/login/identify', hacked: 'https://www.facebook.com/hacked' },
+    instagram: { name: 'Instagram', reset: 'https://www.instagram.com/accounts/password/reset/', hacked: 'https://www.instagram.com/hacked/' },
+    other: { name: '' },
+  };
+
+  const build = (service: string, what: string, reach: string) => {
+    const p = providers[service];
+    const other = service === 'other';
+    const its = S.its(service, p.name);
+    const labels = S.labels[service] ?? {};
+    const linkTo = (kind: 'recovery' | 'hacked' | 'mfa'): [string, string] => [p[kind]!, labels[kind]];
+    const steps: Step[] = [];
+
+    steps.push(S.knownDevice);
+
+    if (what === 'taken') {
+      steps.push(p.hacked ? { ...S.hackedPage(its), link: linkTo('hacked') } : S.hackedOther);
+      steps.push(S.changedEmail);
+      if (reach !== 'yes') steps.push(p.recovery ? { ...S.recoveryForm, link: linkTo('recovery') } : S.recoverySupport);
+      const forwarding = service === 'google' || service === 'microsoft' || other;
+      steps.push({ t: S.shutDoor.t, d: S.shutDoor.d + (forwarding ? S.shutDoor.forwarding : S.shutDoor.end) });
+    } else if (what === 'mfa') {
+      steps.push(S.backup);
+      steps.push({
+        t: S.anotherWay.t,
+        d: S.anotherWay.d + (reach === 'yes' ? S.anotherWay.yes : S.anotherWay.no),
+        ...(p.mfa ? { link: linkTo('mfa') } : {}),
+      });
+      if (reach !== 'yes') steps.push(p.recovery ? { ...S.mfaRecovery, link: linkTo('recovery') } : S.mfaSupport);
+      steps.push(S.sim);
+    } else {
+      steps.push(p.reset
+        ? { ...S.resetPage(its), link: [p.reset, p.reset.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')] }
+        : S.resetOther);
+      if (reach === 'yes') {
+        steps.push(S.askCode);
+      } else {
+        const lead = reach === 'no' ? '' : S.hint;
+        steps.push(p.recovery
+          ? { t: reach === 'no' ? S.insteadTitle : S.seeWhereTitle, d: lead + S.recoveryD, link: linkTo('recovery') }
+          : { t: reach === 'no' ? S.contactTitle : S.seeWhereTitle, d: lead + S.supportD });
+      }
+      steps.push(S.newPass);
+    }
+
+    steps.push(S.twoStep);
+    if (what === 'taken') steps.push(S.reuse, S.tell);
+    steps.push(S.noPay);
+
+    const name = other ? null : p.name;
+    const kind = what as 'forgot' | 'mfa' | 'taken';
+    return { title: S.titles[kind](name), sub: S.subs[kind], steps };
+  };
+
+  const form = document.querySelector<HTMLFormElement>('#flow')!;
+  const sets = [...form.querySelectorAll<HTMLFieldSetElement>('.flow-q')];
+  const result = document.querySelector<HTMLElement>('#result')!;
+  const list = document.querySelector<HTMLElement>('#result-steps')!;
+  const el = (tag: string, cls?: string, text?: string) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
+
+  const render = () => {
+    const data = new FormData(form);
+    const answers = sets.map((s) => data.get(s.dataset.q!) as string | null);
+    // Each question appears once the one before it is answered.
+    sets.forEach((s, i) => { s.hidden = i > 0 && !answers[i - 1]; });
+    if (answers.some((a) => !a)) { result.hidden = true; return; }
+
+    const { title, sub, steps } = build(answers[0]!, answers[1]!, answers[2]!);
+    document.querySelector('#result-title')!.textContent = title;
+    document.querySelector('#result-sub')!.textContent = sub;
+    list.replaceChildren(...steps.map((s, i) => {
+      const li = el('li');
+      const label = el('label');
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      const body = el('span', 'step-body');
+      body.append(el('strong', '', s.t), el('span', 'step-d', s.d));
+      if (s.link) {
+        const a = el('a', 'step-link', s.link[1]) as HTMLAnchorElement;
+        a.href = s.link[0];
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        body.append(a, el('span', 'step-url', s.link[0]));
+      }
+      label.append(box, el('span', 'step-n', String(i + 1)), body);
+      li.append(label);
+      return li;
+    }));
+    const wasHidden = result.hidden;
+    result.hidden = false;
+    if (wasHidden) result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  };
+
+  form.addEventListener('change', render);
+  document.querySelector('#print')!.addEventListener('click', () => window.print());
+  document.querySelector('#restart')!.addEventListener('click', () => {
+    form.reset();
+    render();
+    form.scrollIntoView({ block: 'center' });
+  });
+  render();
+</script>

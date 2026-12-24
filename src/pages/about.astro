@@ -1,26 +1,4 @@
 ---
-import Base from '../layouts/Base.astro';
-import { url } from '../site';
+import View from '../views/About.astro';
 ---
-<Base title="About" description="Who is behind Aliodor and why it exists." current="about">
-  <header class="page-head">
-    <h1>About</h1>
-    <p>Placeholder: one or two sentences about who you are and what you do.</p>
-  </header>
-  <div class="prose">
-    <h2>Why two sides</h2>
-    <p>
-      Defence makes more sense once you have seen the attack, and attacking is only worth learning if it makes
-      someone safer. So this site keeps both: the <a href={url('/guides/')}>day side</a> for people who need help
-      or are just starting, and the <a href={url('/labs/')}>night side</a> for working through labs.
-    </p>
-    <h2>The window</h2>
-    <p>
-      The round window on the home page looks out on the same Greek shore twice: islands across the water on a still morning for the day side,
-      and the same view under a moon, for the night side. It
-      turns from one to the other by itself.
-    </p>
-    <h2>Contact</h2>
-    <p>Placeholder: add how you want people to reach you.</p>
-  </div>
-</Base>
+<View lang="en" />

@@ -1,0 +1,272 @@
+---
+// Practice: ten invented messages, one at a time. Answer, then read why.
+// Runs in the browser only. Answers are kept in this browser so a visit can be resumed.
+// The messages are in src/data/phish.json (English) and phish.el.json (Greek): same ids and answers.
+import Base from '../layouts/Base.astro';
+import { link, type Lang } from '../i18n';
+import english from '../data/phish.json';
+import greek from '../data/phish.el.json';
+
+const { lang = 'en' as Lang } = Astro.props;
+const items = (lang === 'el' ? greek : english).items;
+const guide = link(lang, '/guides/clicked-a-phishing-link/');
+
+const T = {
+  en: {
+    title: 'Phish or real?',
+    description: 'Ten invented messages. Decide which are phishing, and see what gives each one away.',
+    eyebrow: 'Learn · practice',
+    intro: 'Ten messages, one at a time. Decide, then see what gives each one away. No timer and no score table.',
+    noscript: ['This page needs JavaScript to run. The ', 'phishing guide', ' works without it.'],
+    message: 'Message', of: 'of', startOver: 'Start over',
+    know: 'What you know:', sms: 'Text message', email: 'Email', from: 'From', subject: 'Subject',
+    qrLabel: 'QR code. Press to see where it leads.',
+    codeGoes: 'This code goes to:', linkGoes: 'This link goes to:',
+    hint: 'Links and codes here are not real. Press one to see where it would take you.',
+    phishing: 'Phishing', real: 'Real',
+    isPhish: 'This one is phishing.', isReal: 'This one is real.',
+    keep: 'Keep:', next: 'Next message →', toSummary: 'See the summary →',
+    done: 'Done.', second: 'Worth a second look',
+    fair: 'Calling a real message phishing costs you a minute: you open the site yourself and find the same news there. The other mistake is the expensive one.',
+    again: 'Go again',
+    hadIt: 'You had it.', saidPhish: 'You called it phishing.', saidReal: 'You called it real.',
+    sum: 'You spotted {a} of the {b} phishing messages, and trusted {c} of the {d} real ones.',
+    aboutTitle: 'About this page',
+    about: [
+      'Every company, person and address is invented. The addresses end in <code>.example</code>, a name kept for examples.',
+      'Your answers stay in this browser. Nothing is sent anywhere, and “Start over” removes them.',
+      'This is practice. It makes the signs familiar; it does not make anyone safe from a well-made message on a busy day. If you did click something, start with <a href="{guide}">what to do after clicking a phishing link</a>.',
+    ],
+    checked: 'Last checked: 23 December 2026', more: 'More in Learn',
+  },
+  el: {
+    title: 'Phishing ή αληθινό;',
+    description: 'Δέκα επινοημένα μηνύματα. Αποφασίστε ποια είναι phishing και δείτε τι προδίδει το καθένα.',
+    eyebrow: 'Μάθηση · εξάσκηση',
+    intro: 'Δέκα μηνύματα, ένα κάθε φορά. Αποφασίστε και μετά δείτε τι προδίδει το καθένα. Χωρίς χρονόμετρο και χωρίς πίνακα βαθμολογίας.',
+    noscript: ['Η σελίδα αυτή χρειάζεται JavaScript. Ο ', 'οδηγός για το phishing', ' λειτουργεί και χωρίς αυτήν.'],
+    message: 'Μήνυμα', of: 'από', startOver: 'Από την αρχή',
+    know: 'Τι γνωρίζετε:', sms: 'Μήνυμα SMS', email: 'Email', from: 'Από', subject: 'Θέμα',
+    qrLabel: 'Κωδικός QR. Πατήστε για να δείτε πού οδηγεί.',
+    codeGoes: 'Ο κωδικός αυτός οδηγεί στο:', linkGoes: 'Ο σύνδεσμος αυτός οδηγεί στο:',
+    hint: 'Οι σύνδεσμοι και οι κωδικοί εδώ δεν είναι πραγματικοί. Πατήστε έναν για να δείτε πού θα σας πήγαινε.',
+    phishing: 'Phishing', real: 'Αληθινό',
+    isPhish: 'Αυτό είναι phishing.', isReal: 'Αυτό είναι αληθινό.',
+    keep: 'Κρατήστε:', next: 'Επόμενο μήνυμα →', toSummary: 'Δείτε τη σύνοψη →',
+    done: 'Τέλος.', second: 'Αξίζει μια δεύτερη ματιά',
+    fair: 'Το να θεωρήσετε phishing ένα αληθινό μήνυμα σας κοστίζει ένα λεπτό: ανοίγετε μόνοι σας τον ιστότοπο και βρίσκετε εκεί την ίδια ενημέρωση. Το άλλο λάθος είναι το ακριβό.',
+    again: 'Ξανά από την αρχή',
+    hadIt: 'Το βρήκατε.', saidPhish: 'Το θεωρήσατε phishing.', saidReal: 'Το θεωρήσατε αληθινό.',
+    sum: 'Εντοπίσατε {a} από τα {b} μηνύματα phishing και εμπιστευτήκατε {c} από τα {d} αληθινά.',
+    aboutTitle: 'Σχετικά με αυτή τη σελίδα',
+    about: [
+      'Κάθε εταιρεία, πρόσωπο και διεύθυνση είναι επινοημένα. Οι διευθύνσεις τελειώνουν σε <code>.example</code>, κατάληξη που προορίζεται για παραδείγματα.',
+      'Οι απαντήσεις σας μένουν σε αυτόν τον browser. Τίποτα δεν στέλνεται πουθενά, και το «Από την αρχή» τις διαγράφει.',
+      'Πρόκειται για εξάσκηση. Σας εξοικειώνει με τα σημάδια· δεν προστατεύει κανέναν από ένα καλοφτιαγμένο μήνυμα σε μια φορτωμένη μέρα. Αν πατήσατε κάτι, ξεκινήστε από το <a href="{guide}">τι να κάνετε αφού πατήσατε έναν σύνδεσμο phishing</a>.',
+    ],
+    checked: 'Τελευταίος έλεγχος: 23 Δεκεμβρίου 2026', more: 'Περισσότερα στη Μάθηση',
+  },
+}[lang as Lang];
+---
+<Base title={T.title} description={T.description} side="day" current="learn" lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.title}</h1>
+    <p>{T.intro}</p>
+  </header>
+
+  <noscript><p class="notice">{T.noscript[0]}<a href={guide}>{T.noscript[1]}</a>{T.noscript[2]}</p></noscript>
+
+  <section class="quiz" data-had-it={T.hadIt} data-said-phish={T.saidPhish} data-said-real={T.saidReal} data-sum={T.sum} hidden>
+    <p class="quiz-top">
+      <span class="quiz-count">{T.message} <b class="quiz-now">1</b> {T.of} {items.length}</span>
+      <button type="button" class="quiz-reset">{T.startOver}</button>
+    </p>
+
+    {items.map((item, index) => (
+      <article class="quiz-item" data-id={item.id} data-answer={item.answer} data-habit={item.habit} hidden>
+        <p class="quiz-context"><strong>{T.know}</strong> {item.context}</p>
+
+        <div class={`msg msg-${item.kind}`}>
+          <p class="msg-kind">{item.kind === 'sms' ? T.sms : T.email}</p>
+          <dl class="msg-head">
+            <div><dt>{T.from}</dt><dd><b>{item.fromName}</b> {item.fromAddr !== item.fromName && <span class="msg-addr">&lt;{item.fromAddr}&gt;</span>}</dd></div>
+            {item.subject && <div><dt>{T.subject}</dt><dd>{item.subject}</dd></div>}
+          </dl>
+          <div class="msg-body">
+            {item.body.map((part: any) =>
+              typeof part === 'string' ? (
+                <p>{part}</p>
+              ) : (
+                <p class="msg-link">
+                  {part.qr ? (
+                    <button type="button" class="fake-qr" aria-label={T.qrLabel}>
+                      <svg viewBox="0 0 7 7" aria-hidden="true"><path d="M0,0h3v3h-3z M4,0h3v3h-3z M0,4h3v3h-3z M4,4h1v1h-1z M6,4h1v1h-1z M5,5h1v1h-1z M4,6h1v1h-1z M6,6h1v1h-1z" /></svg>
+                    </button>
+                  ) : (
+                    <button type="button" class="fake-link">{part.link}</button>
+                  )}
+                  <span class="msg-dest" hidden>{part.qr ? T.codeGoes : T.linkGoes} <code>{part.to}</code></span>
+                </p>
+              ),
+            )}
+          </div>
+        </div>
+        {item.body.some((part: any) => typeof part !== 'string') && (
+          <p class="quiz-hint">{T.hint}</p>
+        )}
+
+        <div class="quiz-choice">
+          <button type="button" class="btn" data-say="phish">{T.phishing}</button>
+          <button type="button" class="btn" data-say="real">{T.real}</button>
+        </div>
+
+        <div class="quiz-verdict" hidden>
+          <h2 tabindex="-1">
+            {item.answer === 'phish' ? T.isPhish : T.isReal}
+            <span class="quiz-you" />
+          </h2>
+          <ul>{item.why.map((line) => <li>{line}</li>)}</ul>
+          <p class="quiz-habit"><strong>{T.keep}</strong> {item.habit}</p>
+          <p><button type="button" class="btn quiz-next">{index === items.length - 1 ? T.toSummary : T.next}</button></p>
+        </div>
+      </article>
+    ))}
+
+    <div class="quiz-end" hidden>
+      <h2 tabindex="-1">{T.done}</h2>
+      <p class="quiz-sum" />
+      <div class="quiz-missed" hidden>
+        <h3>{T.second}</h3>
+        <ul />
+      </div>
+      <p class="quiz-fair">{T.fair}</p>
+      <p><button type="button" class="btn quiz-again">{T.again}</button></p>
+    </div>
+  </section>
+
+  <div class="prose ex-after">
+    <h2>{T.aboutTitle}</h2>
+    <ul>{T.about.map((line) => <li set:html={line.replace('{guide}', guide)} />)}</ul>
+    <p class="ex-checked">{T.checked} · <a href={link(lang, '/learn/')}>{T.more}</a></p>
+  </div>
+</Base>
+
+<script>
+  const KEY = 'aliodor-phish-v1';
+  const quiz = document.querySelector<HTMLElement>('.quiz')!;
+  const items = [...quiz.querySelectorAll<HTMLElement>('.quiz-item')];
+  const end = quiz.querySelector<HTMLElement>('.quiz-end')!;
+  const now = quiz.querySelector<HTMLElement>('.quiz-now')!;
+  const count = quiz.querySelector<HTMLElement>('.quiz-count')!;
+  const reset = quiz.querySelector<HTMLButtonElement>('.quiz-reset')!;
+
+  // answers: message id -> 'phish' | 'real'
+  let answers: Record<string, string> = {};
+  try {
+    answers = JSON.parse(localStorage.getItem(KEY) || '{}');
+  } catch {
+    answers = {};
+  }
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(answers));
+    } catch {
+      /* private mode: the page still works, it just forgets */
+    }
+  };
+
+  function mark(item: HTMLElement) {
+    const said = answers[item.dataset.id!];
+    const verdict = item.querySelector<HTMLElement>('.quiz-verdict')!;
+    const choice = item.querySelector<HTMLElement>('.quiz-choice')!;
+    const hint = item.querySelector<HTMLElement>('.quiz-hint');
+    verdict.hidden = !said;
+    choice.hidden = !!said;
+    if (hint) hint.hidden = !!said;
+    if (!said) return;
+    const right = said === item.dataset.answer;
+    item.querySelector('.quiz-you')!.textContent = right ? quiz.dataset.hadIt! : said === 'phish' ? quiz.dataset.saidPhish! : quiz.dataset.saidReal!;
+    // Once answered, show where every link goes.
+    item.querySelectorAll<HTMLElement>('.msg-dest').forEach((dest) => (dest.hidden = false));
+  }
+
+  function summary() {
+    const phish = items.filter((item) => item.dataset.answer === 'phish');
+    const real = items.filter((item) => item.dataset.answer === 'real');
+    const right = (list: HTMLElement[]) => list.filter((item) => answers[item.dataset.id!] === item.dataset.answer).length;
+    end.querySelector('.quiz-sum')!.textContent = quiz.dataset.sum!
+      .replace('{a}', String(right(phish))).replace('{b}', String(phish.length))
+      .replace('{c}', String(right(real))).replace('{d}', String(real.length));
+    const missed = items.filter((item) => answers[item.dataset.id!] !== item.dataset.answer);
+    const box = end.querySelector<HTMLElement>('.quiz-missed')!;
+    box.hidden = missed.length === 0;
+    box.querySelector('ul')!.replaceChildren(
+      ...missed.map((item) => {
+        const li = document.createElement('li');
+        li.textContent = item.dataset.habit!;
+        return li;
+      }),
+    );
+  }
+
+  function show(index: number, focus = false) {
+    const done = index >= items.length;
+    items.forEach((item, i) => {
+      item.hidden = i !== index;
+      if (i === index) {
+        // A fresh message starts with its links closed.
+        if (!answers[item.dataset.id!]) item.querySelectorAll<HTMLElement>('.msg-dest').forEach((dest) => (dest.hidden = true));
+        mark(item);
+      }
+    });
+    end.hidden = !done;
+    count.hidden = done;
+    if (done) summary();
+    else now.textContent = String(index + 1);
+    reset.hidden = Object.keys(answers).length === 0;
+    if (focus) {
+      const target = done ? end.querySelector<HTMLElement>('h2') : items[index].querySelector<HTMLElement>('.quiz-context');
+      quiz.scrollIntoView({ block: 'start', behavior: 'auto' });
+      target?.focus?.();
+    }
+  }
+
+  const firstOpen = () => {
+    const index = items.findIndex((item) => !answers[item.dataset.id!]);
+    return index === -1 ? items.length : index;
+  };
+
+  items.forEach((item, index) => {
+    item.querySelectorAll<HTMLButtonElement>('.fake-link, .fake-qr').forEach((button) =>
+      button.addEventListener('click', () => {
+        (button.parentElement!.querySelector('.msg-dest') as HTMLElement).hidden = false;
+      }),
+    );
+    item.querySelectorAll<HTMLButtonElement>('[data-say]').forEach((button) =>
+      button.addEventListener('click', () => {
+        answers[item.dataset.id!] = button.dataset.say!;
+        save();
+        mark(item);
+        reset.hidden = false;
+        item.querySelector<HTMLElement>('.quiz-verdict h2')!.focus();
+      }),
+    );
+    item.querySelector('.quiz-next')!.addEventListener('click', () => show(index + 1, true));
+  });
+
+  const restart = () => {
+    answers = {};
+    try {
+      localStorage.removeItem(KEY);
+    } catch {
+      /* nothing was stored */
+    }
+    show(0, true);
+  };
+  reset.addEventListener('click', restart);
+  end.querySelector('.quiz-again')!.addEventListener('click', restart);
+
+  quiz.hidden = false;
+  show(firstOpen());
+</script>

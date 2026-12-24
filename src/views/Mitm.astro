@@ -1,0 +1,200 @@
+---
+// A stepped explainer: what a man-in-the-middle attack is, on a shared Wi-Fi network.
+import Base from '../layouts/Base.astro';
+import Explainer from '../components/Explainer.astro';
+import { link, type Lang } from '../i18n';
+
+const { lang = 'en' as Lang } = Astro.props;
+// Width of a packet box for its label.
+const box = (text: string) => Math.round(text.length * 7.4 + 24);
+
+const T = {
+  en: {
+    title: 'Man in the middle, step by step',
+    description: 'What a man-in-the-middle attack is, shown in seven steps on a café Wi-Fi network, and what stops it.',
+    eyebrow: 'Learn · explained in steps',
+    h1: 'Man in the middle',
+    intro: 'Someone places themselves between you and the site you are talking to. Seven steps, at your own pace.',
+    you: 'You', wifi: 'Café Wi-Fi', site: 'The website', attacker: 'Attacker',
+    say: ['“I am the router”', '“I am that laptop”'],
+    notes: { 2: ['joins the same Wi-Fi'], 4: ['reads it,', 'and can change it'], 5: ['sees only which site,', 'and how much data'], 6: ['offers its own', 'certificate'], 7: ['carries it,', 'learns almost nothing'] } as Record<number, string[]>,
+    warn: ['Your connection', 'is not private'], warnWidth: 156,
+    pkt: { data: 'your data', pass: 'pass: sun2024', cert: 'certificate' },
+    steps: [
+      { title: 'A normal connection', body: 'You open a website on the café’s Wi-Fi. Everything you send goes from your device to the Wi-Fi router, and from there to the website. Nobody else is on the path.' },
+      { title: 'Someone else joins the network', body: 'The attacker sits in the same café and connects to the same Wi-Fi, like any other customer. Nothing has happened yet. On many shared networks, devices can talk to each other directly. Some networks block this, and that alone stops the next step.' },
+      { title: 'Two small lies', body: 'The attacker’s laptop tells your device “I am the router”, and tells the router “I am that laptop”. Devices on a local network believe these messages without checking who sent them. The trick is called <strong>ARP spoofing</strong>.' },
+      { title: 'Now everything passes through them', body: 'Your device now sends its traffic to the attacker, who passes it on to the router so that nothing looks broken. Pages still load. Anything sent <strong>without encryption</strong> can be read on the way, and changed.' },
+      { title: 'What HTTPS changes', body: 'Most sites today use HTTPS, shown by <code>https://</code> in the address. The traffic still passes through the attacker, but it is locked with a key that only your browser and the website have. The attacker can see which site you visit and how much data moves, but not what it says.' },
+      { title: 'The moment that matters', body: 'To read locked traffic, the attacker has to pretend to be the website. They cannot get a real certificate for it, so your browser shows a full-page warning that the connection is not private. If you click through that warning, the lock is the attacker’s lock, and they read everything.' },
+      { title: 'What keeps you safe', body: 'Leave when the browser warns you; do not click through. Keep the browser’s HTTPS-only setting on, so that nobody in the middle can quietly keep you on an unlocked <code>http://</code> copy of a site, which shows no warning at all. On a network you do not trust, use mobile data, or a VPN you trust, for anything that matters. Then the attacker in the middle carries your traffic and learns almost nothing.' },
+    ],
+    after: [
+      { h: 'The same idea in other places', list: [
+        '<strong>A fake hotspot.</strong> The attacker runs their own Wi-Fi with the café’s name. If your device joins it, they are in the middle from the start, with no lies needed.',
+        '<strong>A look-alike login page.</strong> A phishing link opens a copy of a real login page that passes everything you type to the real site as you type it, including the code from your phone. The address is the attacker’s own, so it has a real lock and the browser shows no warning. Check the address before you type, and use a passkey where you can: a passkey only works on the real address.',
+        '<strong>A router someone else controls.</strong> The same position, without needing to be in the room.',
+      ] },
+      { h: 'What the picture leaves out', list: [
+        'It shows where your data is addressed, not how the radio signal travels. On Wi-Fi the signal still passes through the router on its way to the attacker; your device has only been tricked about who to address it to.',
+        'Replies from the website come back through the attacker as well. The picture shows one direction.',
+        'The line from the router to the website stands for the whole internet, which is many networks.',
+      ] },
+      { h: 'If you run a website', p: 'Serve every page over HTTPS, redirect plain HTTP to it, and send the HSTS header so browsers refuse to use plain HTTP for your site at all.' },
+      { h: 'If you want to try it', p: 'Only on a network and devices that are yours, or in a lab built for it. Doing this to other people’s traffic is a crime in most countries, including on open Wi-Fi.' },
+    ],
+    checked: 'Last checked: 23 December 2026',
+    more: 'More in Learn',
+  },
+  el: {
+    title: 'Man in the middle, βήμα προς βήμα',
+    description: 'Τι είναι μια επίθεση man-in-the-middle, σε επτά βήματα στο Wi-Fi μιας καφετέριας, και τι τη σταματά.',
+    eyebrow: 'Μάθηση · εξήγηση σε βήματα',
+    h1: 'Man in the middle',
+    intro: 'Κάποιος μπαίνει ανάμεσα σε εσάς και τον ιστότοπο με τον οποίο επικοινωνείτε. Επτά βήματα, με τον δικό σας ρυθμό.',
+    you: 'Εσείς', wifi: 'Wi-Fi καφετέριας', site: 'Ο ιστότοπος', attacker: 'Επιτιθέμενος',
+    say: ['«Εγώ είμαι το router»', '«Εγώ είμαι εκείνο το λάπτοπ»'],
+    notes: { 2: ['μπαίνει στο ίδιο Wi-Fi'], 4: ['τα διαβάζει,', 'και μπορεί να τα αλλάξει'], 5: ['βλέπει μόνο ποιον ιστότοπο', 'και πόσα δεδομένα'], 6: ['δίνει δικό του', 'πιστοποιητικό'], 7: ['τα μεταφέρει,', 'δεν μαθαίνει σχεδόν τίποτα'] } as Record<number, string[]>,
+    warn: ['Η σύνδεσή σας', 'δεν είναι ιδιωτική'], warnWidth: 186,
+    pkt: { data: 'δεδομένα', pass: 'κωδ.: sun2024', cert: 'πιστοποιητικό' },
+    steps: [
+      { title: 'Μια κανονική σύνδεση', body: 'Ανοίγετε έναν ιστότοπο από το Wi-Fi μιας καφετέριας. Ό,τι στέλνετε πηγαίνει από τη συσκευή σας στο router του Wi-Fi και από εκεί στον ιστότοπο. Κανείς άλλος δεν βρίσκεται στη διαδρομή.' },
+      { title: 'Κάποιος ακόμη μπαίνει στο δίκτυο', body: 'Ο επιτιθέμενος κάθεται στην ίδια καφετέρια και συνδέεται στο ίδιο Wi-Fi, όπως κάθε πελάτης. Δεν έχει συμβεί τίποτα ακόμη. Σε πολλά κοινόχρηστα δίκτυα οι συσκευές μπορούν να μιλούν απευθείας μεταξύ τους. Ορισμένα δίκτυα το εμποδίζουν, και αυτό αρκεί για να σταματήσει το επόμενο βήμα.' },
+      { title: 'Δύο μικρά ψέματα', body: 'Το λάπτοπ του επιτιθέμενου λέει στη συσκευή σας «εγώ είμαι το router» και στο router «εγώ είμαι εκείνο το λάπτοπ». Οι συσκευές σε ένα τοπικό δίκτυο πιστεύουν αυτά τα μηνύματα χωρίς να ελέγχουν ποιος τα έστειλε. Το κόλπο λέγεται <strong>ARP spoofing</strong>.' },
+      { title: 'Τώρα όλα περνούν από αυτόν', body: 'Η συσκευή σας στέλνει πλέον την κίνησή της στον επιτιθέμενο, και εκείνος την προωθεί στο router ώστε να μη φαίνεται τίποτα χαλασμένο. Οι σελίδες φορτώνουν κανονικά. Ό,τι στέλνεται <strong>χωρίς κρυπτογράφηση</strong> μπορεί να διαβαστεί στη διαδρομή, και να αλλάξει.' },
+      { title: 'Τι αλλάζει το HTTPS', body: 'Οι περισσότεροι ιστότοποι σήμερα χρησιμοποιούν HTTPS, που φαίνεται από το <code>https://</code> στη διεύθυνση. Η κίνηση εξακολουθεί να περνά από τον επιτιθέμενο, αλλά είναι κλειδωμένη με κλειδί που έχουν μόνο ο browser σας και ο ιστότοπος. Ο επιτιθέμενος βλέπει ποιον ιστότοπο επισκέπτεστε και πόσα δεδομένα κινούνται, όχι όμως τι λένε.' },
+      { title: 'Η στιγμή που μετράει', body: 'Για να διαβάσει κλειδωμένη κίνηση, ο επιτιθέμενος πρέπει να παραστήσει τον ιστότοπο. Δεν μπορεί να πάρει γνήσιο πιστοποιητικό γι’ αυτόν, οπότε ο browser σας δείχνει μια ολοσέλιδη προειδοποίηση ότι η σύνδεση δεν είναι ιδιωτική. Αν την προσπεράσετε, η κλειδαριά είναι του επιτιθέμενου και εκείνος διαβάζει τα πάντα.' },
+      { title: 'Τι σας κρατά ασφαλείς', body: 'Φύγετε όταν ο browser σας προειδοποιεί· μην προσπερνάτε την προειδοποίηση. Κρατήστε ενεργή τη ρύθμιση «μόνο HTTPS» του browser, ώστε κανείς στη μέση να μην μπορεί να σας κρατήσει αθόρυβα σε ένα ξεκλείδωτο αντίγραφο <code>http://</code> ενός ιστότοπου, που δεν εμφανίζει καμία προειδοποίηση. Σε δίκτυο που δεν εμπιστεύεστε, χρησιμοποιήστε δεδομένα κινητής ή ένα VPN που εμπιστεύεστε για οτιδήποτε σημαντικό. Τότε ο επιτιθέμενος στη μέση μεταφέρει την κίνησή σας και δεν μαθαίνει σχεδόν τίποτα.' },
+    ],
+    after: [
+      { h: 'Η ίδια ιδέα αλλού', list: [
+        '<strong>Ψεύτικο hotspot.</strong> Ο επιτιθέμενος στήνει δικό του Wi-Fi με το όνομα της καφετέριας. Αν η συσκευή σας συνδεθεί σε αυτό, βρίσκεται στη μέση από την αρχή, χωρίς να χρειαστούν ψέματα.',
+        '<strong>Σελίδα σύνδεσης-αντίγραφο.</strong> Ένας σύνδεσμος phishing ανοίγει αντίγραφο μιας πραγματικής σελίδας σύνδεσης, που προωθεί ό,τι πληκτρολογείτε στον πραγματικό ιστότοπο την ώρα που το γράφετε, μαζί με τον κωδικό από το κινητό σας. Η διεύθυνση ανήκει στον επιτιθέμενο, άρα έχει κανονική κλειδαριά και ο browser δεν δείχνει προειδοποίηση. Ελέγξτε τη διεύθυνση πριν πληκτρολογήσετε, και χρησιμοποιήστε passkey όπου μπορείτε: ένα passkey λειτουργεί μόνο στην πραγματική διεύθυνση.',
+        '<strong>Router που ελέγχει κάποιος άλλος.</strong> Η ίδια θέση, χωρίς να χρειάζεται να βρίσκεται στον ίδιο χώρο.',
+      ] },
+      { h: 'Τι παραλείπει η εικόνα', list: [
+        'Δείχνει πού απευθύνονται τα δεδομένα σας, όχι πώς ταξιδεύει το ραδιοσήμα. Στο Wi-Fi το σήμα εξακολουθεί να περνά από το router στον δρόμο προς τον επιτιθέμενο· η συσκευή σας έχει απλώς ξεγελαστεί για το σε ποιον να τα απευθύνει.',
+        'Οι απαντήσεις του ιστότοπου επιστρέφουν επίσης μέσω του επιτιθέμενου. Η εικόνα δείχνει μία κατεύθυνση.',
+        'Η γραμμή από το router ως τον ιστότοπο αντιπροσωπεύει ολόκληρο το διαδίκτυο, δηλαδή πολλά δίκτυα.',
+      ] },
+      { h: 'Αν έχετε δικό σας ιστότοπο', p: 'Σερβίρετε κάθε σελίδα με HTTPS, ανακατευθύνετε το απλό HTTP σε αυτό και στείλτε την κεφαλίδα HSTS, ώστε οι browsers να αρνούνται εντελώς το απλό HTTP για τον ιστότοπό σας.' },
+      { h: 'Αν θέλετε να το δοκιμάσετε', p: 'Μόνο σε δίκτυο και συσκευές που είναι δικά σας, ή σε lab φτιαγμένο γι’ αυτό. Το να το κάνετε στην κίνηση άλλων είναι ποινικό αδίκημα στις περισσότερες χώρες, ακόμη και σε ανοιχτό Wi-Fi.' },
+    ],
+    checked: 'Τελευταίος έλεγχος: 23 Δεκεμβρίου 2026',
+    more: 'Περισσότερα στη Μάθηση',
+  },
+}[lang as Lang];
+---
+<Base title={T.title} description={T.description} side="day" current="learn" lang={lang}>
+  <header class="page-head">
+    <p class="eyebrow">{T.eyebrow}</p>
+    <h1>{T.h1}</h1>
+    <p>{T.intro}</p>
+  </header>
+
+  <Explainer label={T.title} steps={T.steps} lang={lang}>
+    <svg viewBox="0 0 720 350" class="mitm" focusable="false">
+      <defs>
+        <marker id="mitm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="arrow-head" />
+        </marker>
+      </defs>
+
+      <!-- Paths the packets travel along; never drawn. -->
+      <path id="mitm-direct" class="track" d="M165,120 H516" />
+      <path id="mitm-via" class="track" d="M140,164 L258,232" />
+      <path id="mitm-cert" class="track" d="M296,242 L214,196" />
+      <path id="mitm-through" class="track" d="M140,164 L336,252 L360,156 L400,120 L508,120" />
+
+      <!-- Wires -->
+      <path class="wire" d="M390,120 H580" />
+      <path class="wire" data-steps="1,2,3" d="M160,120 H330" />
+      <path class="wire dead" data-steps="4,5,6,7" d="M160,120 H330" />
+      <path class="wire thin" data-steps="2,3" d="M360,252 V150" />
+      <path class="wire hot" data-steps="4,5,6,7" d="M360,252 V150" />
+      <path class="wire hot" data-steps="4,5,6,7" d="M138,160 L314,262" />
+
+      <!-- The two lies -->
+      <g data-steps="3">
+        <path class="lie" d="M310,282 Q150,292 104,196" marker-end="url(#mitm-arrow)" />
+        <text class="say" x="24" y="262">{T.say[0]}</text>
+        <path class="lie" d="M372,250 Q392,200 374,156" marker-end="url(#mitm-arrow)" />
+        <text class="say" x="398" y="208">{T.say[1]}</text>
+      </g>
+
+      <!-- You -->
+      <g class="node">
+        <rect x="52" y="88" width="96" height="62" rx="8" />
+        <path d="M38,158 H162" />
+        <text x="100" y="186">{T.you}</text>
+      </g>
+
+      <!-- Router -->
+      <g class="node">
+        <circle cx="360" cy="120" r="30" />
+        <path class="glyph" d="M346,116 a20,20 0 0 1 28,0 M351,122 a13,13 0 0 1 18,0" />
+        <circle class="dot" cx="360" cy="129" r="2.4" />
+        <text x="360" y="72">{T.wifi}</text>
+      </g>
+
+      <!-- Website -->
+      <g class="node">
+        <rect x="580" y="84" width="80" height="72" rx="6" />
+        <path class="glyph" d="M594,102 H646 M594,120 H646 M594,138 H646" />
+        <text x="620" y="186">{T.site}</text>
+      </g>
+
+      <!-- Attacker -->
+      <g class="node attacker" data-steps="2,3,4,5,6,7">
+        <rect x="312" y="252" width="96" height="56" rx="8" />
+        <path d="M298,316 H422" />
+        <text x="360" y="340">{T.attacker}</text>
+      </g>
+
+      <!-- Notes beside the attacker -->
+      <text class="note" data-steps="2" x="440" y="284">{T.notes[2][0]}</text>
+      <g class="note" data-steps="4"><text x="440" y="276">{T.notes[4][0]}</text><text x="440" y="294">{T.notes[4][1]}</text></g>
+      <g class="note" data-steps="5"><text x="440" y="276">{T.notes[5][0]}</text><text x="440" y="294">{T.notes[5][1]}</text></g>
+      <g class="note" data-steps="6"><text x="440" y="276">{T.notes[6][0]}</text><text x="440" y="294">{T.notes[6][1]}</text></g>
+      <g class="note calm" data-steps="7"><text x="440" y="276">{T.notes[7][0]}</text><text x="440" y="294">{T.notes[7][1]}</text></g>
+
+      <!-- The browser warning -->
+      <g class="warn" data-steps="6">
+        <rect x="22" y="14" width={T.warnWidth} height="58" rx="7" />
+        <path d="M42,52 L54,30 L66,52 z" />
+        <text class="warn-mark" x="54" y="49">!</text>
+        <text x="76" y="38">{T.warn[0]}</text>
+        <text x="76" y="55">{T.warn[1]}</text>
+      </g>
+
+      <!-- Packets -->
+      <g class="pkt" data-steps="1" data-path="mitm-direct">
+        <rect x={-box(T.pkt.data) / 2} y="-14" width={box(T.pkt.data)} height="28" rx="6" /><text y="4">{T.pkt.data}</text>
+      </g>
+      <g class="pkt open" data-steps="4" data-path="mitm-via">
+        <rect x={-box(T.pkt.pass) / 2} y="-14" width={box(T.pkt.pass)} height="28" rx="6" /><text y="4">{T.pkt.pass}</text>
+      </g>
+      <g class="pkt locked" data-steps="5" data-path="mitm-via">
+        <rect x="-62" y="-14" width="124" height="28" rx="6" />
+        <path class="lock" d="M-50,-1 h10 v9 h-10 z M-48,-1 v-3 a3,3 0 0 1 6,0 v3" /><text x="6" y="4">x9$k…e2f7</text>
+      </g>
+      <g class="pkt open" data-steps="6" data-path="mitm-cert">
+        <rect x={-box(T.pkt.cert) / 2} y="-14" width={box(T.pkt.cert)} height="28" rx="6" /><text y="4">{T.pkt.cert}</text>
+      </g>
+      <g class="pkt locked" data-steps="7" data-path="mitm-through">
+        <rect x="-62" y="-14" width="124" height="28" rx="6" />
+        <path class="lock" d="M-50,-1 h10 v9 h-10 z M-48,-1 v-3 a3,3 0 0 1 6,0 v3" /><text x="6" y="4">x9$k…e2f7</text>
+      </g>
+    </svg>
+  </Explainer>
+
+  <div class="prose ex-after">
+    {T.after.map((part: any) => (
+      <>
+        <h2>{part.h}</h2>
+        {part.list ? <ul>{part.list.map((line: string) => <li set:html={line} />)}</ul> : <p>{part.p}</p>}
+      </>
+    ))}
+    <p class="ex-checked">{T.checked} · <a href={link(lang, '/learn/')}>{T.more}</a></p>
+  </div>
+</Base>

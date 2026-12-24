@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { link, type Lang } from '../i18n';
+const { lang = 'en' as Lang } = Astro.props;
+const guides = link(lang, '/guides/');
+const labs = link(lang, '/labs/');
+---
+{lang === 'el' ? (
+  <Base title="Σχετικά" description="Ποιος βρίσκεται πίσω από το Aliodor και γιατί υπάρχει." current="about" lang={lang}>
+    <header class="page-head">
+      <h1>Σχετικά</h1>
+      <p>Προσωρινό κείμενο: μία ή δύο προτάσεις για το ποιοι είστε και τι κάνετε.</p>
+    </header>
+    <div class="prose">
+      <h2>Γιατί δύο πλευρές</h2>
+      <p>
+        Η άμυνα βγάζει περισσότερο νόημα όταν έχει δει κανείς την επίθεση, και η επίθεση αξίζει να τη μάθει κανείς μόνο αν
+        κάνει κάποιον πιο ασφαλή. Γι’ αυτό ο ιστότοπος κρατά και τις δύο: την <a href={guides}>πλευρά της ημέρας</a> για
+        όσους χρειάζονται βοήθεια ή μόλις ξεκινούν, και την <a href={labs}>πλευρά της νύχτας</a> για δουλειά πάνω σε labs.
+      </p>
+      <h2>Το παράθυρο</h2>
+      <p>
+        Το στρογγυλό παράθυρο στην αρχική σελίδα βλέπει την ίδια ελληνική ακτή δύο φορές: νησιά πέρα από το νερό ένα ήρεμο
+        πρωινό, και την ίδια θέα κάτω από το φεγγάρι. Αλλάζει μόνο του από τη μία στην άλλη.
+      </p>
+      <h2>Επικοινωνία</h2>
+      <p>Προσωρινό κείμενο: προσθέστε πώς θέλετε να επικοινωνούν μαζί σας.</p>
+    </div>
+  </Base>
+) : (
+  <Base title="About" description="Who is behind Aliodor and why it exists." current="about" lang={lang}>
+    <header class="page-head">
+      <h1>About</h1>
+      <p>Placeholder: one or two sentences about who you are and what you do.</p>
+    </header>
+    <div class="prose">
+      <h2>Why two sides</h2>
+      <p>
+        Defence makes more sense once you have seen the attack, and attacking is only worth learning if it makes
+        someone safer. So this site keeps both: the <a href={guides}>day side</a> for people who need help
+        or are just starting, and the <a href={labs}>night side</a> for working through labs.
+      </p>
+      <h2>The window</h2>
+      <p>
+        The round window on the home page looks out on the same Greek shore twice: islands across the water on a still
+        morning, and the same view under a moon. It turns from one to the other by itself.
+      </p>
+      <h2>Contact</h2>
+      <p>Placeholder: add how you want people to reach you.</p>
+    </div>
+  </Base>
+)}

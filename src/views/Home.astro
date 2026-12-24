@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import EntryList from '../components/EntryList.astro';
+import { ui, link, type Lang } from '../i18n';
+import { entriesOf, slugOf } from '../entries';
+
+const { lang = 'en' as Lang } = Astro.props;
+const U = ui[lang as Lang];
+const T = {
+  en: {
+    kicker: 'security portfolio',
+    h1a: 'Security,', h1b: 'in practice.',
+    lede: 'Help for when something goes wrong, a certification roadmap, and my notes from lab machines.',
+    aboutMe: 'About me', myWork: 'My work',
+    day: 'Day', defend: 'Defend',
+    defendText: "Something went wrong, or you want to make sure it doesn't. Start here.",
+    starts: [
+      ['/recover/', 'Locked out of an account?', 'Three questions, then a checklist'],
+      ['/certs/', 'Certification roadmap', 'By track and by price, from free upwards'],
+      ['/learn/man-in-the-middle/', 'Man in the middle', 'Explained in seven steps'],
+      ['/learn/phish-or-real/', 'Phish or real?', 'Ten messages to practise on'],
+    ],
+    night: 'Night', attack: 'Attack',
+    attackText: "Retired lab machines, solved in the open, with the defender's lesson at the end.",
+    fromBlog: 'From the blog', allPosts: 'All posts', work: 'Work', allWork: 'All work',
+  },
+  el: {
+    kicker: 'πορτφόλιο ασφάλειας',
+    h1a: 'Ασφάλεια,', h1b: 'στην πράξη.',
+    lede: 'Βοήθεια όταν κάτι πάει στραβά, ένας οδικός χάρτης πιστοποιήσεων και οι σημειώσεις μου από labs.',
+    aboutMe: 'Σχετικά με εμένα', myWork: 'Η δουλειά μου',
+    day: 'Ημέρα', defend: 'Άμυνα',
+    defendText: 'Κάτι πήγε στραβά, ή θέλετε να βεβαιωθείτε ότι δεν θα πάει. Ξεκινήστε από εδώ.',
+    starts: [
+      ['/recover/', 'Κλειδωθήκατε έξω από λογαριασμό;', 'Τρεις ερωτήσεις και μετά μια λίστα βημάτων'],
+      ['/certs/', 'Οδικός χάρτης πιστοποιήσεων', 'Ανά κατεύθυνση και τιμή, από δωρεάν και πάνω'],
+      ['/learn/man-in-the-middle/', 'Man in the middle', 'Εξήγηση σε επτά βήματα'],
+      ['/learn/phish-or-real/', 'Phishing ή αληθινό;', 'Δέκα μηνύματα για εξάσκηση'],
+    ],
+    night: 'Νύχτα', attack: 'Επίθεση',
+    attackText: 'Αποσυρμένα μηχανήματα lab, λυμένα ανοιχτά, με το μάθημα για τον αμυνόμενο στο τέλος.',
+    fromBlog: 'Από το blog', allPosts: 'Όλα τα άρθρα', work: 'Δουλειά', allWork: 'Όλη η δουλειά',
+  },
+}[lang as Lang];
+
+const guides = await entriesOf('guides', lang);
+const learn = await entriesOf('learn', lang);
+const labs = await entriesOf('labs', lang);
+const blog = await entriesOf('blog', lang);
+const work = await entriesOf('work', lang);
+const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', e])]
+  .sort((a: any, b: any) => b[1].data.date - a[1].data.date)
+  .slice(0, 4);
+---
+<Base home lang={lang}>
+  <section class="hero" slot="hero">
+    <p class="hero-kicker">Aliodor <span>/</span> {T.kicker}</p>
+    <h1>{T.h1a} <em>{T.h1b}</em></h1>
+    <p class="lede">{T.lede}</p>
+    <p class="hero-actions">
+      <a class="btn" href={link(lang, '/about/')}>{T.aboutMe}</a>
+      <a class="btn btn-quiet" href={link(lang, '/work/')}>{T.myWork}</a>
+    </p>
+  </section>
+
+  <div class="sides">
+    <section class="side-card reveal">
+      <p class="eyebrow"><span class="pill side-day">{T.day}</span></p>
+      <h2>{T.defend}</h2>
+      <p>{T.defendText}</p>
+      {T.starts.map(([path, title, small]) => (
+        <a class="start" href={link(lang, path)}><span><strong>{title}</strong><small>{small}</small></span><i aria-hidden="true">→</i></a>
+      ))}
+      <ul>
+        {day.map(([section, entry]: any) => (
+          <li><a href={link(lang, `/${section}/${slugOf(entry)}/`)}><span>{entry.data.title}</span><small>{U.sections[section as 'guides'].title}</small></a></li>
+        ))}
+      </ul>
+    </section>
+    <section class="side-card reveal" style="--d:.12s">
+      <p class="eyebrow"><span class="pill side-night">{T.night}</span></p>
+      <h2>{T.attack}</h2>
+      <p>{T.attackText}</p>
+      <ul>
+        {labs.slice(0, 4).map((entry: any) => (
+          <li><a href={link(lang, `/labs/${slugOf(entry)}/`)}><span>{entry.data.title}</span><small>{U.sections.labs.title}</small></a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="block reveal">
+    <div class="block-head"><h2>{T.fromBlog}</h2><a href={link(lang, '/blog/')}>{T.allPosts}</a></div>
+    <EntryList section="blog" entries={blog.slice(0, 3)} showSide lang={lang} />
+  </section>
+
+  <section class="block reveal">
+    <div class="block-head"><h2>{T.work}</h2><a href={link(lang, '/work/')}>{T.allWork}</a></div>
+    <EntryList section="work" entries={work.slice(0, 3)} showSide lang={lang} />
+  </section>
+</Base>

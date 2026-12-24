@@ -12,7 +12,7 @@ const ripples = [[214, 300, 46], [218, 308, 30], [211, 316, 38], [216, 324, 20]]
   .map(([x, y, w]) => `<path d="M${x - w / 2} ${y} h${w}"/>`).join('');
 ---
 <div class="window">
-  <button class="scene" type="button" aria-label="The garden window. It changes between day and night by itself; click to change it now">
+  <button class="scene" type="button" aria-label={Astro.props.label}>
     <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id="mw-round"><circle cx="200" cy="200" r="184" /></clipPath>

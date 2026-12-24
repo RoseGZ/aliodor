@@ -1,9 +1,10 @@
 ---
 // Entries as cards. Each card gets its own small sky, drawn from the entry's name:
 // daylight for defence, night for attack, dusk for everything in between.
-import { url, formatDate, sections } from '../site';
-import { sideOf } from '../entries';
-const { section, entries } = Astro.props;
+import { ui, link, formatDate } from '../i18n';
+import { sideOf, slugOf } from '../entries';
+const { section, entries, lang = 'en' } = Astro.props;
+const T = ui[lang as 'en'];
 
 function rng(seed: string) {
   let h = 2166136261;
@@ -42,7 +43,7 @@ function cover(id: string, tone: keyof typeof looks) {
 }
 ---
 {entries.length === 0 ? (
-  <p class="empty">Nothing here yet. Soon.</p>
+  <p class="empty">{T.empty}</p>
 ) : (
   <ul class="cards">
     {entries.map((entry: any, i: number) => {
@@ -53,7 +54,7 @@ function cover(id: string, tone: keyof typeof looks) {
       const gid = `sky-${section}-${i}`;
       return (
         <li class="card reveal" data-tone={tone} style={`--d:${Math.min(i, 6) * 0.08}s`}>
-          <a href={url(`/${section}/${entry.id}/`)}>
+          <a href={link(lang, `/${section}/${slugOf(entry)}/`)}>
             <svg class="cover" viewBox="0 0 320 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs>
                 <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
@@ -77,14 +78,14 @@ function cover(id: string, tone: keyof typeof looks) {
             </svg>
             <div class="card-body">
               <p class="card-meta">
-                <span>{sections[section as 'blog'].title}</span>
-                <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+                <span>{T.sections[section as 'blog'].title}</span>
+                <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time>
               </p>
               <h3>{entry.data.title}</h3>
               <p class="card-desc">{entry.data.description}</p>
               <p class="card-foot">
-                {entry.data.level && <span class="pill">{entry.data.level}</span>}
-                <span class="go">Open <i>→</i></span>
+                {entry.data.level && <span class="pill">{T.level[entry.data.level as 'beginner']}</span>}
+                <span class="go">{T.open} <i>→</i></span>
               </p>
             </div>
           </a>

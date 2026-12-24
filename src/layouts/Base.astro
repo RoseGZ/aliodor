@@ -1,13 +1,18 @@
 ---
 import Scene from '../components/Scene.astro';
 import { site, sections, sectionKeys, url } from '../site';
+import { ui, link, samePage, otherLang, type Lang } from '../i18n';
 import '../styles/global.css';
 
-const { title, description = site.description, side = null, current = '', home = false } = Astro.props;
-const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security portfolio`;
+const { title, lang = 'en' as Lang, side = null, current = '', home = false } = Astro.props;
+const T = ui[lang as Lang];
+const description = Astro.props.description ?? T.description;
+const other = otherLang(lang);
+const otherHref = samePage(Astro.url.pathname, other);
+const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${T.tagline}`;
 ---
 <!doctype html>
-<html lang="en" data-accent={side ?? 'neutral'} data-side="night">
+<html lang={lang} data-accent={side ?? 'neutral'} data-side="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,6 +21,8 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta name="color-scheme" content="dark" />
+    <link rel="alternate" hreflang={lang} href={new URL(samePage(Astro.url.pathname, lang), Astro.site)} />
+    <link rel="alternate" hreflang={other} href={new URL(otherHref, Astro.site)} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} blog`} href={url('/rss.xml')} />
     <script is:inline>
@@ -29,18 +36,19 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
     </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{T.skip}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="wordmark" href={url('/')}>{site.name}</a>
-        <nav aria-label="Main">
+        <a class="wordmark" href={link(lang, '/')}>{site.name}</a>
+        <nav aria-label={T.nav}>
           {sectionKeys.map((key) => (
-            <a href={url(`/${key}/`)} aria-current={current === key ? 'page' : undefined} data-side-hint={sections[key].side ?? undefined}>
-              {sections[key].title}
+            <a href={link(lang, `/${key}/`)} aria-current={current === key ? 'page' : undefined} data-side-hint={sections[key].side ?? undefined}>
+              {T.sections[key].title}
             </a>
           ))}
-          <a href={url('/certs/')} aria-current={current === 'certs' ? 'page' : undefined}>Certs</a>
-          <a href={url('/about/')} aria-current={current === 'about' ? 'page' : undefined}>About</a>
+          <a href={link(lang, '/certs/')} aria-current={current === 'certs' ? 'page' : undefined}>{T.certs}</a>
+          <a href={link(lang, '/about/')} aria-current={current === 'about' ? 'page' : undefined}>{T.about}</a>
+          <a class="lang-switch" href={otherHref} lang={other} hreflang={other} aria-label={T.switchLabel}>{T.switchTo}</a>
         </nav>
       </div>
     </header>
@@ -48,7 +56,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
     {home && (
       <section class="room">
         <div class="room-text"><slot name="hero" /></div>
-        <Scene />
+        <Scene label={T.scene} />
       </section>
     )}
 
@@ -58,7 +66,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · security
 
     <footer class="site-footer">
       <div class="wrap footer-inner">
-        <p>Defend by day. Break it, legally, by night.</p>
+        <p>{T.footer}</p>
         <p>© {new Date().getFullYear()} {site.name} · <a href={url('/rss.xml')}>RSS</a></p>
       </div>
     </footer>

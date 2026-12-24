@@ -1,0 +1,15 @@
+---
+import View from '../../../views/Entry.astro';
+import { sectionKeys } from '../../../site';
+import { entriesOf, slugOf } from '../../../entries';
+export async function getStaticPaths() {
+  const paths = [];
+  for (const section of sectionKeys) {
+    for (const entry of await entriesOf(section, 'el')) {
+      paths.push({ params: { section, slug: slugOf(entry) }, props: { entry } });
+    }
+  }
+  return paths;
+}
+---
+<View lang="el" section={Astro.params.section} entry={Astro.props.entry} />
