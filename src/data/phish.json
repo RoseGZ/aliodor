@@ -1,0 +1,209 @@
+{
+  "note": "Every company, person and address here is invented. Addresses end in .example, a name reserved for examples that can never be a real site. Body parts are plain text, or {link, to} for a link and where it really goes, or {qr, to} for a QR code.",
+  "items": [
+    {
+      "id": "bank-alert",
+      "kind": "email",
+      "context": "You bank with Norbank. Its real address is norbank.example.",
+      "fromName": "Norbank Security",
+      "fromAddr": "security@norbank-alerts.example",
+      "subject": "Unusual sign-in to your account",
+      "body": [
+        "Dear customer,",
+        "We noticed a sign-in from a new device. To keep your account open, confirm your details within 24 hours.",
+        { "link": "norbank.example/verify", "to": "https://norbank.example.account-check.example/login" },
+        "If you do not confirm, your account will be suspended."
+      ],
+      "answer": "phish",
+      "why": [
+        "The sender is norbank-alerts.example, not norbank.example. A dash and an extra word make it a different address.",
+        "The link shows one address and goes to another. The real name sits at the start, but the part that counts is the end: account-check.example.",
+        "A deadline and a threat, to make you act before you look."
+      ],
+      "habit": "Read the end of an address, not the start."
+    },
+    {
+      "id": "bank-statement",
+      "kind": "email",
+      "context": "You bank with Norbank. Its real address is norbank.example.",
+      "fromName": "Norbank",
+      "fromAddr": "statements@norbank.example",
+      "subject": "Your November statement is ready",
+      "body": [
+        "Hello Eleni,",
+        "Your statement for November is ready. To see it, open the Norbank app, or type norbank.example in your browser and sign in.",
+        "We will never ask for your password or PIN by email."
+      ],
+      "answer": "real",
+      "why": [
+        "The sender address is the bank's own.",
+        "It asks for nothing and has no link. It tells you to go to the bank yourself.",
+        "No deadline, no threat."
+      ],
+      "habit": "A message that sends you to the app, and not to a link, is a good sign."
+    },
+    {
+      "id": "parcel-fee",
+      "kind": "sms",
+      "context": "You are not expecting a parcel. The courier Parcelo uses parcelo.example.",
+      "fromName": "PARCELO",
+      "fromAddr": "+30 69•• ••• 142",
+      "subject": "",
+      "body": [
+        "Parcelo: your parcel is held at our depot. Pay the customs fee of €1.99 to release it:",
+        { "link": "parcelo-redelivery.example/gr", "to": "https://parcelo-redelivery.example/gr" }
+      ],
+      "answer": "phish",
+      "why": [
+        "You are not expecting anything.",
+        "The link is parcelo-redelivery.example, not parcelo.example.",
+        "A very small fee is the bait. The page behind it wants your card number.",
+        "It comes from an ordinary mobile number."
+      ],
+      "habit": "A small fee by text message is almost always a request for your card."
+    },
+    {
+      "id": "reset-asked",
+      "kind": "email",
+      "context": "One minute ago you pressed “Forgot password” on Streamly. Its real address is streamly.example.",
+      "fromName": "Streamly",
+      "fromAddr": "no-reply@streamly.example",
+      "subject": "Reset your password",
+      "body": [
+        "Hi,",
+        "You asked to reset your Streamly password. This link works for 30 minutes.",
+        { "link": "Choose a new password", "to": "https://streamly.example/reset/8f2c41" },
+        "If you did not ask for this, you can ignore this email. Your password will not change."
+      ],
+      "answer": "real",
+      "why": [
+        "You asked for it a minute ago. That is the strongest sign there is.",
+        "The sender and the link are both streamly.example.",
+        "It says you can ignore it, and that nothing changes if you do."
+      ],
+      "habit": "Ask first: did I start this?"
+    },
+    {
+      "id": "boss-cards",
+      "kind": "email",
+      "context": "You work at Kyma Ltd. Work email there ends in kyma.example. Maria Kosta is your director.",
+      "fromName": "Maria Kosta",
+      "fromAddr": "m.kosta.director@mailbox.example",
+      "subject": "Quick favour",
+      "body": [
+        "Are you at your desk?",
+        "I am in a meeting and cannot talk. I need five gift cards of €100 for a client today. Buy them and send me photos of the codes. I will pay you back this afternoon.",
+        "Please keep this between us for now."
+      ],
+      "answer": "phish",
+      "why": [
+        "The name is your director's, but the address is not a kyma.example address. Anyone can type any name.",
+        "Gift card codes are money that cannot be traced or taken back.",
+        "“Cannot talk” and “keep this between us” are there to stop you from checking.",
+        "There is no link at all. Phishing does not need one."
+      ],
+      "habit": "For money or codes, check by another way: call, or walk over."
+    },
+    {
+      "id": "parcel-today",
+      "kind": "sms",
+      "context": "You ordered shoes last week. The shop told you Parcelo would deliver them. Parcelo uses parcelo.example.",
+      "fromName": "Parcelo",
+      "fromAddr": "Parcelo",
+      "subject": "",
+      "body": [
+        "Parcelo: your parcel 4471 from Sandalia arrives today between 12:00 and 14:00. Track it:",
+        { "link": "parcelo.example/t/4471", "to": "https://parcelo.example/t/4471" }
+      ],
+      "answer": "real",
+      "why": [
+        "You are expecting a parcel from this shop, with this courier.",
+        "The link is the courier's own address.",
+        "It asks for nothing: no fee, no details, no sign-in."
+      ],
+      "habit": "A real notice tells you something. A fake one asks you for something."
+    },
+    {
+      "id": "reset-cancel",
+      "kind": "email",
+      "context": "You have not touched your Streamly account today. Its real address is streamly.example.",
+      "fromName": "Streamly Support",
+      "fromAddr": "support@streamly.example.help-desk.example",
+      "subject": "Password reset requested",
+      "body": [
+        "Hello,",
+        "Someone asked to reset the password of your account. If this was not you, cancel the request now, before the password changes.",
+        { "link": "Cancel the request", "to": "https://streamly-account.example/cancel" },
+        "This request expires in 15 minutes."
+      ],
+      "answer": "phish",
+      "why": [
+        "You did not start anything.",
+        "The sender address ends in help-desk.example, and the link goes to streamly-account.example. Neither is streamly.example.",
+        "It uses your wish to protect the account. The “cancel” page asks you to sign in, and that is how the password is taken."
+      ],
+      "habit": "Worried about an account? Open the site yourself and look there."
+    },
+    {
+      "id": "card-failed",
+      "kind": "email",
+      "context": "You pay for Streamly every month with a card that expired last week. Its real address is streamly.example.",
+      "fromName": "Streamly Billing",
+      "fromAddr": "billing@streamly.example",
+      "subject": "We could not take your payment",
+      "body": [
+        "Hi Eleni,",
+        "Your payment of €7.99 on 20 December did not go through. Please update your card within 7 days to keep watching.",
+        { "link": "Update payment details", "to": "https://streamly.example/account/billing" }
+      ],
+      "answer": "real",
+      "why": [
+        "The sender and the link are both streamly.example.",
+        "It fits what you know: your card did expire.",
+        "There is a deadline, but a deadline alone does not make a message fake."
+      ],
+      "habit": "Even when it is real, you never need the link. Typing the address yourself is always safe."
+    },
+    {
+      "id": "hr-policy",
+      "kind": "email",
+      "context": "You work at Kyma Ltd. Work email there ends in kyma.example.",
+      "fromName": "Kyma People Team",
+      "fromAddr": "people@kyma-hr.example",
+      "subject": "Updated leave policy for 2027: please review by Friday",
+      "body": [
+        "Dear Eleni,",
+        "Following the changes agreed in last month's all-hands meeting, the leave policy for 2027 has been updated. The main changes are to carry-over days and to parental leave.",
+        "Please read the document and confirm that you have seen it by Friday 8 January.",
+        { "link": "Open “Leave policy 2027.pdf”", "to": "https://docs-share.example/kyma/signin" },
+        "Thank you for your time. Kind regards, the People Team"
+      ],
+      "answer": "phish",
+      "why": [
+        "It is well written and uses your name. That used to be rare in phishing. It is not rare now, because the text can be written by AI.",
+        "The sender is kyma-hr.example, not kyma.example.",
+        "The link opens a sign-in page on docs-share.example. Your work password belongs only on pages your company owns."
+      ],
+      "habit": "Good writing proves nothing. Check the address."
+    },
+    {
+      "id": "qr-mailbox",
+      "kind": "email",
+      "context": "You work at Kyma Ltd. Work email there ends in kyma.example.",
+      "fromName": "IT Support",
+      "fromAddr": "it@kyma-helpdesk.example",
+      "subject": "Your mailbox password expires today",
+      "body": [
+        "Your password expires today at 18:00. To keep it, scan this code with your phone and sign in.",
+        { "qr": "QR code", "to": "https://kyma-mail.login-portal.example" }
+      ],
+      "answer": "phish",
+      "why": [
+        "The sender is kyma-helpdesk.example, not kyma.example.",
+        "The QR code moves you to your phone, where the address is harder to see and your company's protections may not apply.",
+        "A password that “expires today” unless you sign in through a message is a classic."
+      ],
+      "habit": "A QR code is a link you cannot read. Treat it like one."
+    }
+  ]
+}

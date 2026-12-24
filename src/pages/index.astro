@@ -34,6 +34,7 @@ const day = [...guides.map((e) => ['guides', e]), ...learn.map((e) => ['learn', 
       <a class="start" href={url('/recover/')}><span><strong>Locked out of an account?</strong><small>Three questions, then a checklist</small></span><i aria-hidden="true">→</i></a>
       <a class="start" href={url('/certs/')}><span><strong>Certification roadmap</strong><small>By track and by price, from free upwards</small></span><i aria-hidden="true">→</i></a>
       <a class="start" href={url('/learn/man-in-the-middle/')}><span><strong>Man in the middle</strong><small>Explained in seven steps</small></span><i aria-hidden="true">→</i></a>
+      <a class="start" href={url('/learn/phish-or-real/')}><span><strong>Phish or real?</strong><small>Ten messages to practise on</small></span><i aria-hidden="true">→</i></a>
       <ul>
         {day.map(([section, entry]: any) => (
           <li><a href={url(`/${section}/${entry.id}/`)}><span>{entry.data.title}</span><small>{sections[section as 'guides'].title}</small></a></li>
